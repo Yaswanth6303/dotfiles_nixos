@@ -99,13 +99,19 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-     neovim
-     wget
-     vim
-     git
-     curl
-     wezterm
-     ghostty
+    jetbrains-mono
+    neovim
+    wget
+    vim
+    git
+    curl
+    wezterm
+    ghostty
+    kdePackages.kate
+
+    # Language servers
+    vscode-langservers-extracted
+    typescript-language-server
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
