@@ -76,6 +76,7 @@ disabled = false
 style = "bg:surface0 fg:text"
 
 [os.symbols]
+NixOS = ""
 Windows = "󰍲"
 Ubuntu = "󰕈"
 SUSE = ""
