@@ -6,8 +6,8 @@
   };
 
   outputs = { self, nixpkgs, ... }: {
+    # Platform (x86_64 / aarch64) comes from hardware-configuration.nix (nixpkgs.hostPlatform).
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
       modules = [ ./hosts/nixos ];
     };
   };

@@ -1,0 +1,331 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/graph.svg?title=dotfiles_nixos&subtitle=NixOS+%2B+KDE+Plasma+6+flake+configuration&logo=nixos&mode=dark" />
+    <img alt="dotfiles_nixos" src="https://shieldcn.dev/header/graph.svg?title=dotfiles_nixos&subtitle=NixOS+%2B+KDE+Plasma+6+flake+configuration&logo=nixos&mode=light" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://nixos.org"><img alt="NixOS 26.05" src="https://shieldcn.dev/badge/NixOS-26.05-5277C3.svg?logo=nixos&variant=secondary" /></a>
+  <a href="https://kde.org/plasma-desktop"><img alt="KDE Plasma 6" src="https://shieldcn.dev/badge/KDE_Plasma-6-1D99F3.svg?logo=kde&variant=secondary" /></a>
+  <a href="https://nixos.wiki/wiki/Flakes"><img alt="Nix Flakes" src="https://shieldcn.dev/badge/Nix-Flakes-7EBAE4.svg?logo=snowflake&variant=secondary" /></a>
+  <a href="https://github.com/Yaswanth6303/dotfiles_nixos/commits/master"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/Yaswanth6303/dotfiles_nixos.svg?variant=secondary" /></a>
+</p>
+
+A complete NixOS desktop for development, defined in code. Install NixOS, clone
+this repo, run one command, and the PC ends up with the same desktop, apps,
+languages, terminal and settings every time.
+
+## Contents
+
+- [What you get](#what-you-get)
+- [Words used in this guide](#words-used-in-this-guide)
+- [Setting up a new PC](#setting-up-a-new-pc) (step by step)
+- [Using this repo as your own](#using-this-repo-as-your-own) (if you are not me)
+- [Daily use](#daily-use)
+- [Repository layout](#repository-layout)
+- [Troubleshooting](#troubleshooting)
+
+## What you get
+
+| Area | Included |
+|---|---|
+| Desktop | KDE Plasma 6, PipeWire audio, printing, JetBrains Mono + Nerd Font |
+| Terminal | WezTerm (with config), Ghostty, Starship prompt, tmux, zoxide, direnv |
+| CLI tools | git, gh, lazygit, ripgrep, fd, fzf, bat, eza, btop, tldr, neovim |
+| Languages | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, language servers |
+| Apps | Firefox, VS Code, Bruno, Kate |
+| Services | SSH server, Docker, firewall |
+| Maintenance | Old versions cleaned up weekly (last 14 days kept), max 10 boot menu entries |
+
+## Words used in this guide
+
+| Word | Meaning |
+|---|---|
+| **Flake** | The `flake.nix` file. It is the entry point of this config and pins exact package versions in `flake.lock`. |
+| **Rebuild** | Applying the config. NixOS builds the whole system from these files. |
+| **Generation** | Each rebuild creates a new version of the system. Older ones stay in the boot menu so you can go back. |
+| **UEFI** | The modern way PCs boot. Almost every PC from the last 10 years uses it. |
+| **LUKS** | Disk encryption. Only relevant if you ticked "Encrypt system" in the installer. |
+
+---
+
+## Setting up a new PC
+
+Takes about 30-60 minutes, mostly downloading. Follow the steps in order.
+
+### Before you start
+
+You need:
+
+- A PC that boots with **UEFI**.
+- At least **20 GB** of free disk (40 GB or more if you'll use Docker a lot).
+- A USB stick (2 GB+) and an internet connection.
+
+### Step 1: Install NixOS
+
+1. Download the **NixOS 26.05 graphical ISO** from <https://nixos.org/download/#nixos-iso>
+   (older releases are at <https://releases.nixos.org>). Using **26.05** matters:
+   it is the version this repo is pinned to. A newer one also works, see
+   [Troubleshooting](#troubleshooting).
+2. Write it to the USB stick with [balenaEtcher](https://etcher.balena.io) or
+   [Ventoy](https://www.ventoy.net), boot the PC from it, and start the installer.
+3. In the installer, choose:
+
+   | Screen | Choose |
+   |---|---|
+   | Desktop | **KDE Plasma** |
+   | Username | **`yswnthdev`** (exactly this, see the warning below) |
+   | Password | Anything you like. It stays your login password. |
+   | Unfree software | Either. This config allows it anyway. |
+   | Partitions | "Erase disk" is the simplest. Encryption is optional. |
+
+   > **Warning:** the username must be `yswnthdev`, because that is the user this
+   > config creates. With any other name, that user is deleted on the first rebuild
+   > and you can't log in. Want your own name? Read
+   > [Using this repo as your own](#using-this-repo-as-your-own) first.
+
+4. When it finishes, remove the USB stick, reboot, and log in.
+
+**Check that the PC booted with UEFI.** Open **Konsole** (the terminal, press the
+Start/Meta key and type `konsole`) and run:
+
+```bash
+[ -d /sys/firmware/efi ] && echo "UEFI: OK" || echo "Legacy BIOS: this config won't boot"
+```
+
+### Step 2: Download this repo
+
+Git isn't installed yet. This command gives you a temporary shell that has it:
+
+```bash
+nix-shell -p git
+```
+
+Your prompt changes to `[nix-shell:~]$`. **Stay in this shell until step 4 is done.**
+Now download the repo to `~/nix` (it has to be this folder, the shortcuts depend on it):
+
+```bash
+git clone https://github.com/Yaswanth6303/dotfiles_nixos.git ~/nix
+cd ~/nix
+```
+
+### Step 3: Tell the config about this PC
+
+Every PC has different disks. The installer wrote a file describing them;
+copy it into the repo:
+
+```bash
+cp /etc/nixos/hardware-configuration.nix ~/nix/hosts/nixos/hardware-configuration.nix
+```
+
+Now run these two checks:
+
+```bash
+grep stateVersion /etc/nixos/configuration.nix
+grep luks /etc/nixos/configuration.nix
+```
+
+**Check A: stateVersion.** The first command prints something like
+`system.stateVersion = "26.05";`.
+
+- If it says `"26.05"`: nothing to do.
+- If it says anything else: open the host file with `nano ~/nix/hosts/nixos/default.nix`,
+  change the `system.stateVersion` line to the same value, then save with
+  **Ctrl+O, Enter** and exit with **Ctrl+X**.
+
+**Check B: encryption.** The second command prints nothing if you didn't encrypt the
+disk. Then you're done with this step.
+
+If it printed lines like
+`boot.initrd.luks.devices."luks-1234…".device = "/dev/disk/by-uuid/1234…";`,
+the system needs them to unlock the disk at boot:
+
+1. Open the host file: `nano ~/nix/hosts/nixos/default.nix`
+2. Find the line `networking.hostName = "nixos";`.
+3. Above it, type every line the `grep luks` command printed, exactly as shown.
+4. Save with **Ctrl+O, Enter** and exit with **Ctrl+X**.
+
+> If you skip this on an encrypted install, the PC stops at boot saying it can't
+> find the disk. See [Troubleshooting](#troubleshooting) for how to recover.
+
+### Step 4: Apply the config
+
+First, test that everything builds. This changes nothing on the system:
+
+```bash
+sudo nixos-rebuild build --flake ~/nix#nixos --option experimental-features "nix-command flakes"
+```
+
+It asks for your password and then downloads a lot (several GB). When it ends
+without a red `error:` line, apply it:
+
+```bash
+sudo nixos-rebuild switch --flake ~/nix#nixos --option experimental-features "nix-command flakes"
+```
+
+The `--option …` part is only needed this first time. After this, flakes are
+turned on and the short commands in [Daily use](#daily-use) work.
+
+Leave the temporary shell and reboot:
+
+```bash
+exit
+reboot
+```
+
+### Step 5: Finish up
+
+After logging back in, open Konsole and do these once:
+
+1. **Terminal font.** In Konsole: *Settings → Edit Current Profile → Appearance →
+   Font*, choose **JetBrainsMono Nerd Font**. Without it the prompt shows boxes
+   instead of icons. WezTerm already uses the right font.
+2. **Rust.** Install the compiler (rustup is installed, the toolchain is not):
+   ```bash
+   rustup default stable
+   rustup component add rust-analyzer
+   ```
+3. **Git identity.** Needed before you can commit anything:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+4. **GitHub login** (only needed to push changes to your own repo):
+   ```bash
+   gh auth login
+   ```
+   Pick **GitHub.com → SSH → Generate a new SSH key → Login with a web browser**,
+   and follow the prompts.
+5. **Save this PC's hardware file** to the repo (repo owner only; this replaces the
+   previous PC's file, see [Adding another PC](#adding-another-pc) to keep both):
+   ```bash
+   cd ~/nix
+   git remote set-url origin git@github.com:Yaswanth6303/dotfiles_nixos.git
+   git add -A
+   git commit -m "Use hardware config for new PC"
+   git push
+   ```
+
+That's it. The setup is complete.
+
+---
+
+## Using this repo as your own
+
+If you are not me, fork the repo on GitHub, then change these before
+[Step 4](#step-4-apply-the-config):
+
+| What | File | Change |
+|---|---|---|
+| Username | `users/yswnthdev.nix` | Rename the file to `users/<you>.nix`, and inside change `users.users.yswnthdev` and `description` |
+| Username import | `hosts/nixos/default.nix` | Change `../../users/yswnthdev.nix` to `../../users/<you>.nix` |
+| Time zone | `modules/core/locale.nix` | `time.timeZone`, e.g. `"Europe/Berlin"` ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) |
+| Language / formats | `modules/core/locale.nix` | `en_IN` → e.g. `en_US.UTF-8` |
+| Keyboard layout | `modules/desktop/plasma.nix` | `layout = "us";` |
+| Repo URL | Steps 2 and 5 of this README | Use your fork's URL |
+
+Then use **your** username in the installer (Step 1) instead of `yswnthdev`.
+After editing, run `git add -A` in `~/nix` so the flake sees the renamed file.
+
+---
+
+## Daily use
+
+After the first setup, use these shortcuts in any terminal:
+
+| Shortcut | What it does |
+|---|---|
+| `build` | Checks that your changes build, without applying them |
+| `rebuild` | Applies your changes |
+| `update` | Updates all packages to the latest versions (then run `build` and `rebuild`) |
+| `nconf` | Opens the host config in Neovim |
+| `nflake` | Opens `flake.nix` in Neovim |
+| `cl` | Clears the screen |
+| `e` | Closes the terminal |
+
+### Making a change
+
+Example: installing a new program.
+
+1. Find its name on <https://search.nixos.org/packages>.
+2. Add it to the list in `~/nix/modules/core/packages.nix`.
+3. Run `build`. If there's no error, run `rebuild`.
+4. Save it to GitHub:
+   ```bash
+   cd ~/nix && git add -A && git commit -m "Add <program>" && git push
+   ```
+
+> Always `git add` new files before `build`. Flakes ignore files git doesn't know about.
+
+To change the prompt or terminal look, edit `config/starship/starship.toml` or
+`config/wezterm/wezterm.lua`, then `rebuild`. Editing the copies in `~/.config`
+has no effect.
+
+### Undoing a bad change
+
+Every rebuild keeps the previous version. If something breaks:
+
+- **System still works:** run `sudo nixos-rebuild switch --rollback`.
+- **System won't start:** reboot, pick an older entry in the boot menu, then run
+  the command above.
+
+Versions older than 14 days are deleted automatically every week.
+
+---
+
+## Repository layout
+
+```
+.
+├── flake.nix                     entry point
+├── flake.lock                    exact package versions (managed by `update`)
+├── hosts/nixos/
+│   ├── default.nix               this PC: hostname, stateVersion, which modules to use
+│   └── hardware-configuration.nix  this PC's disks (replaced on every new PC)
+├── modules/
+│   ├── core/                     boot, Nix settings, time/language, network, basic tools
+│   ├── desktop/                  Plasma, fonts, WezTerm
+│   ├── development/              programming languages, VS Code, Bruno
+│   ├── hardware/                 audio
+│   ├── services/                 SSH, printing
+│   ├── shell/                    shortcuts, Starship, direnv/zoxide/tmux
+│   └── virtualisation/           Docker
+├── users/yswnthdev.nix           user account
+└── config/                       app config files, used as-is
+    ├── starship/starship.toml
+    └── wezterm/wezterm.lua
+```
+
+### Adding another PC
+
+To keep several PCs in one repo instead of replacing the hardware file:
+
+1. Copy `hosts/nixos` to `hosts/<pc-name>` and put that PC's
+   `hardware-configuration.nix` in it.
+2. In `hosts/<pc-name>/default.nix`, set `networking.hostName = "<pc-name>";`.
+3. In `flake.nix`, add next to the existing entry:
+   ```nix
+   nixosConfigurations.<pc-name> = nixpkgs.lib.nixosSystem {
+     modules = [ ./hosts/<pc-name> ];
+   };
+   ```
+4. On that PC, use `#<pc-name>` instead of `#nixos` in the commands
+   (and in `modules/shell/aliases.nix`).
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `experimental Nix feature 'flakes' is disabled` | You're on the first build. Add `--option experimental-features "nix-command flakes"` to the command. |
+| `error: path '…' does not exist` or a new file is ignored | Run `git add -A` in `~/nix`, then build again. |
+| `git: command not found` in steps 2–4 | You left the temporary shell. Run `nix-shell -p git` again. |
+| Error mentions `vscode` or `bruno` "not available" (ARM PCs) | Delete that line from `modules/development/apps.nix` and build again. |
+| Installed a newer NixOS than 26.05 | Keep the installer's `stateVersion` (step 3), and in `flake.nix` change `nixos-26.05` to your version (e.g. `nixos-26.11`). Then run `nix flake update --extra-experimental-features "nix-command flakes"` in `~/nix` before step 4. |
+| Can't log in after the first rebuild | The installer username wasn't `yswnthdev`. Reboot, pick an older entry in the boot menu, log in, then fix the username as in [Using this repo as your own](#using-this-repo-as-your-own). |
+| Boot stops saying it can't find the disk | Encryption lines are missing (step 3, check B). Reboot, pick an older boot entry, add the lines, `rebuild`. |
+| Prompt shows boxes instead of icons | Set the terminal font to **JetBrainsMono Nerd Font** (step 5). |
+| `permission denied` when running `docker` | Log out and back in once, so your user's Docker access takes effect. |
+| Disk is getting full | `sudo nix-collect-garbage -d` (removes old versions) and `docker system prune -a`. |

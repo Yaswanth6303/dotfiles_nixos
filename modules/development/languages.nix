@@ -21,5 +21,12 @@
     lua
     lua-language-server
     stylua
+
+    # Rust (rustup manages toolchains: run `rustup default stable` once)
+    rustup
+
+    # Go
+    go
+    gopls
   ];
 }
