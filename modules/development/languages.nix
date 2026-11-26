@@ -1,0 +1,25 @@
+{ pkgs, ... }:
+
+{
+  environment.systemPackages = with pkgs; [
+    # Build tools (also needed by Neovim treesitter/Mason)
+    gcc
+    gnumake
+
+    # JavaScript / TypeScript
+    bun
+    nodejs
+    pnpm
+    typescript-language-server
+    vscode-langservers-extracted
+
+    # Python
+    python3
+    uv
+
+    # Lua
+    lua
+    lua-language-server
+    stylua
+  ];
+}

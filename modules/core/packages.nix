@@ -11,12 +11,25 @@
     tree
     vim
     wget
+    unzip
+    wl-clipboard # Neovim clipboard on Wayland
+
+    # Search
+    fd
+    fzf
+    ripgrep
+
+    # Git
+    gh
+    lazygit
+
+    # Modern replacements
+    bat
+    btop
+    eza
+    tealdeer
 
     # Terminals
     ghostty
-
-    # Language servers
-    typescript-language-server
-    vscode-langservers-extracted
   ];
 }

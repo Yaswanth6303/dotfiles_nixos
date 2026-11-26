@@ -5,7 +5,7 @@
   users.users.yswnthdev = {
     isNormalUser = true;
     description = "Yaswanth Gudivada";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" ];
     packages = with pkgs; [
       kdePackages.kate
     ];

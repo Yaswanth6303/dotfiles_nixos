@@ -22,6 +22,12 @@
 
     ../../modules/shell/aliases.nix
     ../../modules/shell/starship.nix
+    ../../modules/shell/tools.nix
+
+    ../../modules/development/languages.nix
+    ../../modules/development/apps.nix
+
+    ../../modules/virtualisation/docker.nix
 
     ../../users/yswnthdev.nix
   ];
