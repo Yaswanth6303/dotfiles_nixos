@@ -109,6 +109,7 @@
     wezterm
     ghostty
     kdePackages.kate
+    tree
 
     # Language servers
     vscode-langservers-extracted
