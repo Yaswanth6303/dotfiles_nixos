@@ -1,8 +1,6 @@
-{ ... }:
-
-{
+{...}: {
   virtualisation.docker = {
     enable = true;
-    autoPrune.enable = true; # weekly cleanup of unused images/containers
+    autoPrune.enable = false; # weekly cleanup of unused images/containers
   };
 }
