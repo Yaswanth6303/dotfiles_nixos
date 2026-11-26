@@ -6,6 +6,7 @@
     update = "cd ~/nix && nix flake update";
     nconf = "nvim ~/nix/configuration.nix";
     nflake = "nvim ~/nix/flake.nix";
-    cls = "clear";
+    cl = "clear";
+    e = "exit";
   };
 }
