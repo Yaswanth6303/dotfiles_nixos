@@ -28,25 +28,25 @@ languages, terminal and settings every time.
 
 ## What you get
 
-| Area | Included |
-|---|---|
-| Desktop | KDE Plasma 6, PipeWire audio, printing, JetBrains Mono + Nerd Font |
-| Terminal | WezTerm (with config), Ghostty, Starship prompt, tmux, zoxide, direnv |
-| CLI tools | git, gh, lazygit, ripgrep, fd, fzf, bat, eza, btop, tldr, neovim |
-| Languages | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, language servers |
-| Apps | Firefox, VS Code, Bruno, Kate |
-| Services | SSH server, Docker, firewall |
-| Maintenance | Old versions cleaned up weekly (last 14 days kept), max 10 boot menu entries |
+| Area        | Included                                                                              |
+| ----------- | ------------------------------------------------------------------------------------- |
+| Desktop     | KDE Plasma 6, PipeWire audio, printing, JetBrains Mono + Nerd Font                    |
+| Terminal    | WezTerm (with config), Ghostty, Starship prompt, tmux, zoxide, direnv                 |
+| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat, eza, btop, tldr, neovim                      |
+| Languages   | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, language servers |
+| Apps        | Firefox, VS Code, Bruno, Kate                                                         |
+| Services    | SSH server, Docker, firewall                                                          |
+| Maintenance | Old versions cleaned up weekly (last 14 days kept), max 10 boot menu entries          |
 
 ## Words used in this guide
 
-| Word | Meaning |
-|---|---|
-| **Flake** | The `flake.nix` file. It is the entry point of this config and pins exact package versions in `flake.lock`. |
-| **Rebuild** | Applying the config. NixOS builds the whole system from these files. |
-| **Generation** | Each rebuild creates a new version of the system. Older ones stay in the boot menu so you can go back. |
-| **UEFI** | The modern way PCs boot. Almost every PC from the last 10 years uses it. |
-| **LUKS** | Disk encryption. Only relevant if you ticked "Encrypt system" in the installer. |
+| Word           | Meaning                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Flake**      | The `flake.nix` file. It is the entry point of this config and pins exact package versions in `flake.lock`. |
+| **Rebuild**    | Applying the config. NixOS builds the whole system from these files.                                        |
+| **Generation** | Each rebuild creates a new version of the system. Older ones stay in the boot menu so you can go back.      |
+| **UEFI**       | The modern way PCs boot. Almost every PC from the last 10 years uses it.                                    |
+| **LUKS**       | Disk encryption. Only relevant if you ticked "Encrypt system" in the installer.                             |
 
 ---
 
@@ -72,13 +72,13 @@ You need:
    [Ventoy](https://www.ventoy.net), boot the PC from it, and start the installer.
 3. In the installer, choose:
 
-   | Screen | Choose |
-   |---|---|
-   | Desktop | **KDE Plasma** |
-   | Username | **`yswnthdev`** (exactly this, see the warning below) |
-   | Password | Anything you like. It stays your login password. |
-   | Unfree software | Either. This config allows it anyway. |
-   | Partitions | "Erase disk" is the simplest. Encryption is optional. |
+   | Screen          | Choose                                                |
+   | --------------- | ----------------------------------------------------- |
+   | Desktop         | **KDE Plasma**                                        |
+   | Username        | **`yswnthdev`** (exactly this, see the warning below) |
+   | Password        | Anything you like. It stays your login password.      |
+   | Unfree software | Either. This config allows it anyway.                 |
+   | Partitions      | "Erase disk" is the simplest. Encryption is optional. |
 
    > **Warning:** the username must be `yswnthdev`, because that is the user this
    > config creates. With any other name, that user is deleted on the first rebuild
@@ -178,8 +178,8 @@ reboot
 
 After logging back in, open Konsole and do these once:
 
-1. **Terminal font.** In Konsole: *Settings → Edit Current Profile → Appearance →
-   Font*, choose **JetBrainsMono Nerd Font**. Without it the prompt shows boxes
+1. **Terminal font.** In Konsole: _Settings → Edit Current Profile → Appearance →
+   Font_, choose **JetBrainsMono Nerd Font**. Without it the prompt shows boxes
    instead of icons. WezTerm already uses the right font.
 2. **Rust.** Install the compiler (rustup is installed, the toolchain is not):
    ```bash
@@ -216,14 +216,14 @@ That's it. The setup is complete.
 If you are not me, fork the repo on GitHub, then change these before
 [Step 4](#step-4-apply-the-config):
 
-| What | File | Change |
-|---|---|---|
-| Username | `users/yswnthdev.nix` | Rename the file to `users/<you>.nix`, and inside change `users.users.yswnthdev` and `description` |
-| Username import | `hosts/nixos/default.nix` | Change `../../users/yswnthdev.nix` to `../../users/<you>.nix` |
-| Time zone | `modules/core/locale.nix` | `time.timeZone`, e.g. `"Europe/Berlin"` ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) |
-| Language / formats | `modules/core/locale.nix` | `en_IN` → e.g. `en_US.UTF-8` |
-| Keyboard layout | `modules/desktop/plasma.nix` | `layout = "us";` |
-| Repo URL | Steps 2 and 5 of this README | Use your fork's URL |
+| What               | File                         | Change                                                                                                         |
+| ------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Username           | `users/yswnthdev.nix`        | Rename the file to `users/<you>.nix`, and inside change `users.users.yswnthdev` and `description`              |
+| Username import    | `hosts/nixos/default.nix`    | Change `../../users/yswnthdev.nix` to `../../users/<you>.nix`                                                  |
+| Time zone          | `modules/core/locale.nix`    | `time.timeZone`, e.g. `"Europe/Berlin"` ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) |
+| Language / formats | `modules/core/locale.nix`    | `en_IN` → e.g. `en_US.UTF-8`                                                                                   |
+| Keyboard layout    | `modules/desktop/plasma.nix` | `layout = "us";`                                                                                               |
+| Repo URL           | Steps 2 and 5 of this README | Use your fork's URL                                                                                            |
 
 Then use **your** username in the installer (Step 1) instead of `yswnthdev`.
 After editing, run `git add -A` in `~/nix` so the flake sees the renamed file.
@@ -234,15 +234,15 @@ After editing, run `git add -A` in `~/nix` so the flake sees the renamed file.
 
 After the first setup, use these shortcuts in any terminal:
 
-| Shortcut | What it does |
-|---|---|
-| `build` | Checks that your changes build, without applying them |
-| `rebuild` | Applies your changes |
-| `update` | Updates all packages to the latest versions (then run `build` and `rebuild`) |
-| `nconf` | Opens the host config in Neovim |
-| `nflake` | Opens `flake.nix` in Neovim |
-| `cl` | Clears the screen |
-| `e` | Closes the terminal |
+| Shortcut  | What it does                                                                 |
+| --------- | ---------------------------------------------------------------------------- |
+| `build`   | Checks that your changes build, without applying them                        |
+| `rebuild` | Applies your changes                                                         |
+| `update`  | Updates all packages to the latest versions (then run `build` and `rebuild`) |
+| `nconf`   | Opens the host config in Neovim                                              |
+| `nflake`  | Opens `flake.nix` in Neovim                                                  |
+| `cl`      | Clears the screen                                                            |
+| `e`       | Closes the terminal                                                          |
 
 ### Making a change
 
@@ -317,15 +317,15 @@ To keep several PCs in one repo instead of replacing the hardware file:
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| `experimental Nix feature 'flakes' is disabled` | You're on the first build. Add `--option experimental-features "nix-command flakes"` to the command. |
-| `error: path '…' does not exist` or a new file is ignored | Run `git add -A` in `~/nix`, then build again. |
-| `git: command not found` in steps 2–4 | You left the temporary shell. Run `nix-shell -p git` again. |
-| Error mentions `vscode` or `bruno` "not available" (ARM PCs) | Delete that line from `modules/development/apps.nix` and build again. |
-| Installed a newer NixOS than 26.05 | Keep the installer's `stateVersion` (step 3), and in `flake.nix` change `nixos-26.05` to your version (e.g. `nixos-26.11`). Then run `nix flake update --extra-experimental-features "nix-command flakes"` in `~/nix` before step 4. |
-| Can't log in after the first rebuild | The installer username wasn't `yswnthdev`. Reboot, pick an older entry in the boot menu, log in, then fix the username as in [Using this repo as your own](#using-this-repo-as-your-own). |
-| Boot stops saying it can't find the disk | Encryption lines are missing (step 3, check B). Reboot, pick an older boot entry, add the lines, `rebuild`. |
-| Prompt shows boxes instead of icons | Set the terminal font to **JetBrainsMono Nerd Font** (step 5). |
-| `permission denied` when running `docker` | Log out and back in once, so your user's Docker access takes effect. |
-| Disk is getting full | `sudo nix-collect-garbage -d` (removes old versions) and `docker system prune -a`. |
+| Problem                                                      | Fix                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `experimental Nix feature 'flakes' is disabled`              | You're on the first build. Add `--option experimental-features "nix-command flakes"` to the command.                                                                                                                                 |
+| `error: path '…' does not exist` or a new file is ignored    | Run `git add -A` in `~/nix`, then build again.                                                                                                                                                                                       |
+| `git: command not found` in steps 2–4                        | You left the temporary shell. Run `nix-shell -p git` again.                                                                                                                                                                          |
+| Error mentions `vscode` or `bruno` "not available" (ARM PCs) | Delete that line from `modules/development/apps.nix` and build again.                                                                                                                                                                |
+| Installed a newer NixOS than 26.05                           | Keep the installer's `stateVersion` (step 3), and in `flake.nix` change `nixos-26.05` to your version (e.g. `nixos-26.11`). Then run `nix flake update --extra-experimental-features "nix-command flakes"` in `~/nix` before step 4. |
+| Can't log in after the first rebuild                         | The installer username wasn't `yswnthdev`. Reboot, pick an older entry in the boot menu, log in, then fix the username as in [Using this repo as your own](#using-this-repo-as-your-own).                                            |
+| Boot stops saying it can't find the disk                     | Encryption lines are missing (step 3, check B). Reboot, pick an older boot entry, add the lines, `rebuild`.                                                                                                                          |
+| Prompt shows boxes instead of icons                          | Set the terminal font to **JetBrainsMono Nerd Font** (step 5).                                                                                                                                                                       |
+| `permission denied` when running `docker`                    | Log out and back in once, so your user's Docker access takes effect.                                                                                                                                                                 |
+| Disk is getting full                                         | `sudo nix-collect-garbage -d` (removes old versions) and `docker system prune -a`.                                                                                                                                                   |
