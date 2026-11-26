@@ -1,0 +1,34 @@
+# Host: nixos (aarch64 VM) — machine-specific settings only.
+{ ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+
+    ../../modules/core/boot.nix
+    ../../modules/core/nix.nix
+    ../../modules/core/locale.nix
+    ../../modules/core/networking.nix
+    ../../modules/core/packages.nix
+
+    ../../modules/desktop/plasma.nix
+    ../../modules/desktop/fonts.nix
+    ../../modules/desktop/wezterm.nix
+
+    ../../modules/hardware/audio.nix
+
+    ../../modules/services/openssh.nix
+    ../../modules/services/printing.nix
+
+    ../../modules/shell/aliases.nix
+    ../../modules/shell/starship.nix
+
+    ../../users/yswnthdev.nix
+  ];
+
+  networking.hostName = "nixos";
+
+  # First NixOS release installed on this machine. Never change it after install.
+  # See https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
+  system.stateVersion = "26.05";
+}
