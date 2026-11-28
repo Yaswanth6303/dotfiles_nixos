@@ -35,6 +35,7 @@
     ../../modules/development/languages.nix
     ../../modules/development/apps.nix
     ../../modules/development/java.nix
+    ../../modules/development/node.nix
 
     ../../modules/virtualisation/docker.nix
 

@@ -34,7 +34,7 @@ languages, terminal and settings every time.
 | Editor      | Neovim with my NvChad config (plugins, LSPs and formatters install on first start) |
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, kubectl                      |
-| Languages   | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
+| Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
 | Apps        | Firefox, VS Code, Bruno, opencode, Kate                                                         |
 | Services    | SSH server, Docker, firewall                                                          |
 | Maintenance | Old versions cleaned up weekly (last 14 days kept), max 10 boot menu entries          |
@@ -227,16 +227,30 @@ After logging back in, open Konsole and do these once:
    `sdk install java <version>` to add one, `sdk use java <version>` to switch in
    the current terminal (same for `maven` and `gradle`).
    `rcupdate=false` stops the installer from editing `~/.zshrc`/`~/.bashrc`;
-   this config already loads SDKMAN in every shell. Do this before step 8 so
+   this config already loads SDKMAN in every shell. Do this before step 9 so
    Mason can install the Java tools.
-7. **tmux plugins.** Install the plugin manager, then the plugins:
+7. **Node.js (nvm).** Install nvm (latest release, skipped if it's already there),
+   then the current LTS Node.js:
+   ```bash
+   [ -d ~/.nvm ] || { git clone https://github.com/nvm-sh/nvm.git ~/.nvm && git -C ~/.nvm checkout "$(git -C ~/.nvm describe --abbrev=0 --tags)"; }
+   ```
+   Open a new terminal, then:
+   ```bash
+   nvm install --lts
+   nvm alias default 'lts/*'
+   node --version && npm --version
+   ```
+   Other versions: `nvm install 20`, then `nvm use 20` to switch in the current
+   terminal. A project's `.nvmrc` file is picked up by `nvm use`. Do this before
+   step 9 so Mason can install its npm-based tools.
+8. **tmux plugins.** Install the plugin manager, then the plugins:
    ```bash
    git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
    tmux
    ```
    Inside tmux press **Ctrl+A**, then **Shift+I**, and wait until it says the
    plugins are installed.
-8. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
+9. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
    and formatters by itself (first start takes a few minutes; wait until the
    Lazy and Mason windows finish, then restart `nvim`).
 
@@ -247,7 +261,7 @@ echo $SHELL                        # ends in /zsh
 readlink ~/.config/nvim            # /home/yswnthdev/nix/config/nvim
 readlink ~/.config/tmux/tmux.conf  # /home/yswnthdev/nix/config/tmux/tmux.conf
 bat ~/nix/flake.nix                # Tokyo Night colours
-java -version && mvn -version && gradle --version && cargo --version && go version && typst --version
+java -version && mvn -version && gradle --version && node --version && cargo --version && go version && typst --version
 ```
 
 If a line doesn't print what the comment says, see [Troubleshooting](#troubleshooting).
@@ -398,6 +412,7 @@ To keep several PCs in one repo instead of replacing the hardware file:
 | Boot stops saying it can't find the disk                     | Encryption lines are missing (step 3, check B). Reboot, pick an older boot entry, add the lines, `rebuild`.                                                                                                                          |
 | Neovim/tmux don't use the repo config | `~/.config/nvim` or `~/.config/tmux/tmux.conf` already existed, so the link wasn't made. Move it away (`mv ~/.config/nvim ~/.config/nvim.bak`), then `rebuild`. |
 | `java` / `mvn` / `gradle`: command not found | SDKMAN or the JDK isn't installed yet, or the terminal is older than the install. Do step 5.6, then open a new terminal. |
+| `node` / `npm`: command not found | nvm or Node.js isn't installed yet, or the terminal is older than the install. Do step 5.7, then open a new terminal. |
 | `java` fails with "No such file or directory" | The downloaded JDK can't find its system libraries. Check `programs.nix-ld.enable = true;` is in `modules/shell/neovim.nix` and you have rebuilt since. |
 | `pay-respects: nix-locate or nix-search is required` | Harmless. It appears when you type a command that doesn't exist; pay-respects just can't suggest which package has it. |
 | `readlink ~/.config/nvim` prints nothing | `~/.config/nvim` is a normal folder, not the link. `mv ~/.config/nvim ~/.config/nvim.bak`, then `rebuild`. |

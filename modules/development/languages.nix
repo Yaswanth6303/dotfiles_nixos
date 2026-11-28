@@ -7,9 +7,8 @@
     gnumake
     clang-tools # clangd for C/C++ (Mason has no Linux ARM build)
 
-    # JavaScript / TypeScript
+    # JavaScript / TypeScript (Node.js itself comes from nvm, see node.nix)
     bun
-    nodejs
     pnpm
     typescript-language-server
     vscode-langservers-extracted
