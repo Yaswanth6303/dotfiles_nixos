@@ -14,6 +14,7 @@
     telegram-desktop
     zapzap # WhatsApp (there's no official Linux app)
     dino # XMPP/Jabber
+    jami # peer-to-peer video calls and conferences
 
     # Notes, media, sharing
     obsidian
