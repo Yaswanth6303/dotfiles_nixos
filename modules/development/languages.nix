@@ -1,7 +1,5 @@
 # Compilers, runtimes and build tools. LSPs/formatters come from Mason in Neovim.
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     # Build tools (also needed by Neovim treesitter/Mason)
     gcc
@@ -24,9 +22,6 @@
 
     # Rust (rustup manages toolchains: run `rustup default stable` once)
     rustup
-
-    # Kubernetes
-    kubectl
 
     # Go
     go

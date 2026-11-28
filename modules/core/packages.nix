@@ -1,7 +1,5 @@
 # CLI tools every machine gets. Desktop apps live in desktop/apps.nix.
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     # CLI essentials
     curl

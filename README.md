@@ -36,12 +36,13 @@ languages, terminal and settings every time.
 | Desktop     | KDE Plasma 6, PipeWire audio, Bluetooth, printing, JetBrains Mono + Nerd Font                    |
 | Editor      | Neovim with my NvChad config (plugins, LSPs and formatters install on first start) |
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
-| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, kubectl                      |
+| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr                      |
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
 | Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
-| Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, Docker, firewall                                                          |
+| Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI) |
+| Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, firewall                                                          |
 | Safety net  | GitHub Actions checks the whole config on every push                                  |
 | Maintenance | Weekly auto-upgrade, weekly update pull request, old versions cleaned up (14 days kept), zram swap, max 10 boot entries |
 | Extras      | Encrypted secrets (sops-nix), `nix-locate` package search                             |
@@ -394,6 +395,21 @@ Also available, same as on macOS:
 | Navigation | `cd` uses zoxide (jumps to frequent folders), `fzf-preview` fuzzy-find files with previews |
 | Shell | **Ctrl+R** history (Atuin), **Ctrl+T** find file, **Alt+C** jump to folder, **Tab** fuzzy completion (fzf-tab), `f` fix the last failed command |
 
+### Docker and Kubernetes
+
+| Command | What it does |
+| --- | --- |
+| `lazydocker` | Containers, logs, images and volumes in one screen |
+| `kind create cluster` | Starts a local Kubernetes cluster inside Docker; `kubectl` switches to it |
+| `kind delete cluster` | Removes it (nothing runs when there's no cluster) |
+| `k get pods -A` | kubectl (`k` is its alias) |
+| `k9s` | Terminal UI for the cluster: pods, logs, restarts |
+| `kubectx` / `kubens` | Switch cluster / namespace |
+| `helm install …` | Install apps from Helm charts |
+| Headlamp (app menu) | Desktop GUI for the cluster |
+
+To use an image you built locally in kind: `kind load docker-image myapp:dev`.
+
 ### Making a change
 
 Example: installing a new program.
@@ -509,11 +525,11 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   ├── core/                     boot, Nix, locale, network, CLI basics, zram, secrets, upgrades
 │   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty, desktop apps
 │   │   └── craft-apps/           Pdf/Word/Grid/DeckCraft (default.nix = recipe, apps.json = versions)
-│   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), nix-ld
+│   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), Kubernetes, nix-ld
 │   ├── hardware/                 audio, firmware, Bluetooth; nvidia.nix is opt-in
 │   ├── services/                 SSH, printing, Tailscale
 │   ├── shell/                    zsh, aliases, Starship, Neovim, tmux, bat, Yazi, direnv/zoxide
-│   └── virtualisation/           Docker
+│   └── virtualisation/           Docker, lazydocker
 ├── users/default.nix             your user account
 ├── scripts/update-craft-apps.sh  bumps Craft Apps to their latest releases
 ├── secrets/secrets.yaml          encrypted secrets (see Secrets); .sops.yaml says who can decrypt

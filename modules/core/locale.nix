@@ -1,7 +1,5 @@
 # Time zone, language and formats (Indian English).
-{ ... }:
-
-{
+{...}: {
   time.timeZone = "Asia/Kolkata";
 
   # glibc names Indian English "en_IN" (its charset is already UTF-8; "en_IN.UTF-8" is not a

@@ -1,9 +1,7 @@
 # Nix itself: flakes, store optimisation, weekly cleanup, unfree packages.
-{ ... }:
-
-{
+{...}: {
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = ["nix-command" "flakes"];
     auto-optimise-store = true; # hard-link identical files in /nix/store
   };
 

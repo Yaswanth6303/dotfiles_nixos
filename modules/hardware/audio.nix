@@ -1,7 +1,5 @@
 # Sound: PipeWire (with PulseAudio and ALSA compatibility).
-{ ... }:
-
-{
+{...}: {
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {

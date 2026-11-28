@@ -1,7 +1,5 @@
 # Shell shortcuts: rebuild/update, git, dev, eza (same as macOS).
-{ ... }:
-
-{
+{...}: {
   environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/nix";
     build = "sudo nixos-rebuild build --flake ~/nix";
