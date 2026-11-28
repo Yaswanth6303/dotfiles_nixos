@@ -38,7 +38,7 @@ languages, terminal and settings every time.
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, kubectl                      |
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate |
+| Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate, PdfCraft, WordCraft |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, Docker, firewall                                                          |
@@ -502,7 +502,7 @@ Already set up in this repo:
 │   └── hardware-configuration.nix  this PC's disks (replaced on every new PC)
 ├── modules/
 │   ├── core/                     boot, Nix settings, time/language, network, basic tools
-│   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty
+│   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty, apps, Craft Apps
 │   ├── development/              programming languages, VS Code, Bruno
 │   ├── hardware/                 audio, firmware, Bluetooth, NVIDIA (opt-in)
 │   ├── services/                 SSH (Tailscale only), printing, Tailscale
@@ -530,6 +530,25 @@ Intel and AMD graphics work as they are. For an NVIDIA card (x86_64 PCs):
 3. Laptops with both Intel/AMD and NVIDIA graphics also need PRIME, see the link
    in that file.
 4. `build`, then `rebuild`, then reboot.
+
+### Craft Apps (PdfCraft, WordCraft)
+
+The [Craft Apps](https://getartcraft.com/apps) are open-source desktop apps in pure Rust
+(PdfCraft: PDF reader/editor, WordCraft: word processor, …). They aren't in nixpkgs, so
+`modules/desktop/craft-apps.nix` installs their official prebuilt Linux releases from GitHub,
+each pinned with a checksum. One shared recipe builds them all; each app is just one entry
+in the `apps` list. No ArtCraft, launcher or account is needed. Each app comes with its
+command-line tool too (`pdfcraft-cli`, `wordcraft-cli`).
+
+After a rebuild, run `kbuildsycoca6` (or log out and back in) for new apps to appear in the menu.
+
+They do **not** update by themselves. To **update** one, or **add** another (e.g.
+`photocraft`, see <https://github.com/storytold>):
+
+1. In `modules/desktop/craft-apps.nix`, change (or add) its entry in `apps`: the `version`
+   from `https://github.com/storytold/<name>/releases`, and `hash = lib.fakeHash;`.
+2. Run `build`. It fails with `hash mismatch … got: sha256-…`. Copy that `sha256-…` into `hash`.
+3. `build`, `rebuild`, commit.
 
 ### Adding another PC
 
