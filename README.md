@@ -41,7 +41,7 @@ languages, terminal and settings every time.
 | Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
-| Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI) |
+| Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
 | Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, firewall                                                          |
 | Safety net  | GitHub Actions checks the whole config on every push                                  |
 | Maintenance | Weekly auto-upgrade, weekly update pull request, old versions cleaned up (14 days kept), zram swap, max 10 boot entries |
@@ -525,7 +525,7 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   ├── core/                     boot, Nix, locale, network, CLI basics, zram, secrets, upgrades
 │   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty, desktop apps
 │   │   └── craft-apps/           Pdf/Word/Grid/DeckCraft (default.nix = recipe, apps.json = versions)
-│   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), Kubernetes, nix-ld
+│   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), Kubernetes, Ansible, nix-ld
 │   ├── hardware/                 audio, firmware, Bluetooth; nvidia.nix is opt-in
 │   ├── services/                 SSH, printing, Tailscale
 │   ├── shell/                    zsh, aliases, Starship, Neovim, tmux, bat, Yazi, direnv/zoxide

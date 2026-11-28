@@ -1,4 +1,4 @@
-# Programming: languages, editors/IDEs, Java (SDKMAN), Node.js (nvm), Kubernetes, running downloaded binaries.
+# Programming: languages, editors/IDEs, Java (SDKMAN), Node.js (nvm), Kubernetes, Ansible, running downloaded binaries.
 {...}: {
   imports = [
     ./languages.nix
@@ -6,6 +6,7 @@
     ./java.nix
     ./node.nix
     ./kubernetes.nix
+    ./ansible.nix
     ./nix-ld.nix
   ];
 }
