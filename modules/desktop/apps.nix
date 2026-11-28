@@ -13,6 +13,7 @@
     discord
     telegram-desktop
     zapzap # WhatsApp (there's no official Linux app)
+    dino # XMPP/Jabber
 
     # Notes, media, sharing
     obsidian
