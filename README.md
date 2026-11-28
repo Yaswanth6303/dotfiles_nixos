@@ -31,10 +31,11 @@ languages, terminal and settings every time.
 | Area        | Included                                                                              |
 | ----------- | ------------------------------------------------------------------------------------- |
 | Desktop     | KDE Plasma 6, PipeWire audio, printing, JetBrains Mono + Nerd Font                    |
-| Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux, zoxide, direnv                 |
-| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, neovim, kubectl                      |
-| Languages   | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, language servers |
-| Apps        | Firefox, VS Code, Bruno, Kate                                                         |
+| Editor      | Neovim with my NvChad config (plugins, LSPs and formatters install on first start) |
+| Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
+| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, kubectl                      |
+| Languages   | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
+| Apps        | Firefox, VS Code, Bruno, opencode, Kate                                                         |
 | Services    | SSH server, Docker, firewall                                                          |
 | Maintenance | Old versions cleaned up weekly (last 14 days kept), max 10 boot menu entries          |
 
@@ -206,6 +207,28 @@ After logging back in, open Konsole and do these once:
    git commit -m "Use hardware config for new PC"
    git push
    ```
+6. **Java (SDKMAN).** Install SDKMAN, then a JDK:
+   ```bash
+   curl -s "https://get.sdkman.io?rcupdate=false" | bash
+   ```
+   Open a new terminal, then:
+   ```bash
+   sdk install java
+   java -version
+   ```
+   `rcupdate=false` stops the installer from editing `~/.zshrc`/`~/.bashrc`;
+   this config already loads SDKMAN in every shell. Do this before step 8 so
+   Mason can install the Java tools.
+7. **tmux plugins.** Install the plugin manager, then the plugins:
+   ```bash
+   git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+   tmux
+   ```
+   Inside tmux press **Ctrl+A**, then **Shift+I**, and wait until it says the
+   plugins are installed.
+8. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
+   and formatters by itself (first start takes a few minutes; wait until the
+   Lazy and Mason windows finish, then restart `nvim`).
 
 That's it. The setup is complete.
 
@@ -221,6 +244,7 @@ If you are not me, fork the repo on GitHub, then change these before
 | Username           | `users/yswnthdev.nix`        | Rename the file to `users/<you>.nix`, and inside change `users.users.yswnthdev` and `description`              |
 | Username import    | `hosts/nixos/default.nix`    | Change `../../users/yswnthdev.nix` to `../../users/<you>.nix`                                                  |
 | Username (Ghostty) | `modules/desktop/ghostty.nix` | Change `user = "yswnthdev";`                                                                                  |
+| Username (links)   | `users/yswnthdev.nix`, `modules/shell/neovim.nix`, `modules/shell/tmux.nix` | Change `yswnthdev` in the paths / `user = "yswnthdev";` |
 | Time zone          | `modules/core/locale.nix`    | `time.timeZone`, e.g. `"Europe/Berlin"` ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) |
 | Language / formats | `modules/core/locale.nix`    | `en_IN` → e.g. `en_US.UTF-8`                                                                                   |
 | Keyboard layout    | `modules/desktop/plasma.nix` | `layout = "us";`                                                                                               |
@@ -276,6 +300,11 @@ To change the prompt or terminal look, edit `config/starship/starship.toml` or
 `config/wezterm/wezterm.lua`, `config/ghostty/config` or `config/yazi/`, then `rebuild`. Editing the copies in `~/.config`
 has no effect.
 
+Neovim and tmux are different: `~/.config/nvim` and `~/.config/tmux/tmux.conf`
+link straight to `config/nvim` and `config/tmux/tmux.conf` in the repo, so edits
+work immediately (in tmux, **Ctrl+A** then **r** reloads). No rebuild needed, but
+commit them like any other change.
+
 ### Undoing a bad change
 
 Every rebuild keeps the previous version. If something breaks:
@@ -303,14 +332,17 @@ Versions older than 14 days are deleted automatically every week.
 │   ├── development/              programming languages, VS Code, Bruno
 │   ├── hardware/                 audio
 │   ├── services/                 SSH, printing
-│   ├── shell/                    zsh, shortcuts, Starship, Yazi, direnv/zoxide/tmux
+│   ├── shell/                    zsh, shortcuts, Starship, Yazi, Neovim, tmux, direnv/zoxide
 │   └── virtualisation/           Docker
 ├── users/yswnthdev.nix           user account
 └── config/                       app config files, used as-is
     ├── starship/starship.toml
     ├── wezterm/wezterm.lua
     ├── yazi/                     yazi.toml, keymap.toml, theme.toml, flavors
-    └── ghostty/config
+    ├── ghostty/config
+    ├── nvim/                     Neovim (NvChad), linked live, not copied
+    ├── tmux/tmux.conf            tmux, linked live, not copied
+    └── bat/themes/               bat colour theme
 ```
 
 ### Adding another PC
@@ -342,6 +374,7 @@ To keep several PCs in one repo instead of replacing the hardware file:
 | Installed a newer NixOS than 26.05                           | Keep the installer's `stateVersion` (step 3), and in `flake.nix` change `nixos-26.05` to your version (e.g. `nixos-26.11`). Then run `nix flake update --extra-experimental-features "nix-command flakes"` in `~/nix` before step 4. |
 | Can't log in after the first rebuild                         | The installer username wasn't `yswnthdev`. Reboot, pick an older entry in the boot menu, log in, then fix the username as in [Using this repo as your own](#using-this-repo-as-your-own).                                            |
 | Boot stops saying it can't find the disk                     | Encryption lines are missing (step 3, check B). Reboot, pick an older boot entry, add the lines, `rebuild`.                                                                                                                          |
+| Neovim/tmux don't use the repo config | `~/.config/nvim` or `~/.config/tmux/tmux.conf` already existed, so the link wasn't made. Move it away (`mv ~/.config/nvim ~/.config/nvim.bak`), then `rebuild`. |
 | Prompt shows boxes instead of icons                          | Set the terminal font to **JetBrainsMono Nerd Font** (step 5).                                                                                                                                                                       |
 | `permission denied` when running `docker`                    | Log out and back in once, so your user's Docker access takes effect.                                                                                                                                                                 |
 | Disk is getting full                                         | `sudo nix-collect-garbage -d` (removes old versions) and `docker system prune -a`.                                                                                                                                                   |

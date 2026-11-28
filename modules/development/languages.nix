@@ -31,5 +31,11 @@
     # Go
     go
     gopls
+
+    # LaTeX (for compiling documents; texlab itself comes from Mason)
+    texliveSmall
+
+    # Typst (tinymist LSP comes from Mason)
+    typst
   ];
 }
