@@ -95,6 +95,11 @@ Start/Meta key and type `konsole`) and run:
 [ -d /sys/firmware/efi ] && echo "UEFI: OK" || echo "Legacy BIOS: this config won't boot"
 ```
 
+> **Any CPU works.** This config runs on both x86_64 (Intel/AMD) and ARM (aarch64)
+> PCs. The CPU type comes from `hardware-configuration.nix`, which you replace in
+> step 3, so nothing else needs to change. If the PC has an **NVIDIA** graphics
+> card, it also needs NVIDIA's driver, which this config doesn't set up yet.
+
 ### Step 2: Download this repo
 
 Git isn't installed yet. This command gives you a temporary shell that has it:

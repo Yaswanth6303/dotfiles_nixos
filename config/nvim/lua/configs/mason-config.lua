@@ -22,7 +22,6 @@ return {
       "tailwindcss",
       "emmet_ls",
       "marksman",
-      "clangd",
       "pyright",
       "jdtls",
       "nil_ls",

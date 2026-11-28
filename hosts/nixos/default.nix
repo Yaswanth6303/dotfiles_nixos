@@ -1,4 +1,5 @@
-# Host: nixos (aarch64 VM) — machine-specific settings only.
+# Host: nixos — machine-specific settings only.
+# CPU architecture, disks and drivers come from hardware-configuration.nix (regenerated on each PC).
 { ... }:
 
 {
@@ -17,6 +18,7 @@
     ../../modules/desktop/ghostty.nix
 
     ../../modules/hardware/audio.nix
+    ../../modules/hardware/firmware.nix
 
     ../../modules/services/openssh.nix
     ../../modules/services/printing.nix

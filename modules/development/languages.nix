@@ -5,6 +5,7 @@
     # Build tools (also needed by Neovim treesitter/Mason)
     gcc
     gnumake
+    clang-tools # clangd for C/C++ (Mason has no Linux ARM build)
 
     # JavaScript / TypeScript
     bun
