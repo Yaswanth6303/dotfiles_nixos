@@ -25,5 +25,6 @@
     btop
     eza
     tealdeer
+    glow # render Markdown in the terminal (also used by Neovim's glow.nvim)
   ];
 }

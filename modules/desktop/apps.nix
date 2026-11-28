@@ -19,6 +19,7 @@
 
     # Notes, media, sharing
     obsidian
+    kdePackages.ghostwriter # Markdown editor with live side-by-side preview
     obs-studio
     vlc
     localsend
