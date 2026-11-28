@@ -14,6 +14,7 @@
     ../../modules/desktop/plasma.nix
     ../../modules/desktop/fonts.nix
     ../../modules/desktop/wezterm.nix
+    ../../modules/desktop/ghostty.nix
 
     ../../modules/hardware/audio.nix
 

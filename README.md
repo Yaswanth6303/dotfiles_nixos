@@ -31,7 +31,7 @@ languages, terminal and settings every time.
 | Area        | Included                                                                              |
 | ----------- | ------------------------------------------------------------------------------------- |
 | Desktop     | KDE Plasma 6, PipeWire audio, printing, JetBrains Mono + Nerd Font                    |
-| Terminal    | WezTerm (with config), Ghostty, Starship prompt, tmux, zoxide, direnv                 |
+| Terminal    | WezTerm and Ghostty (with configs), Starship prompt, tmux, zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat, eza, btop, tldr, neovim                      |
 | Languages   | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, language servers |
 | Apps        | Firefox, VS Code, Bruno, Kate                                                         |
@@ -180,7 +180,7 @@ After logging back in, open Konsole and do these once:
 
 1. **Terminal font.** In Konsole: _Settings → Edit Current Profile → Appearance →
    Font_, choose **JetBrainsMono Nerd Font**. Without it the prompt shows boxes
-   instead of icons. WezTerm already uses the right font.
+   instead of icons. WezTerm and Ghostty already use the right font.
 2. **Rust.** Install the compiler (rustup is installed, the toolchain is not):
    ```bash
    rustup default stable
@@ -220,6 +220,7 @@ If you are not me, fork the repo on GitHub, then change these before
 | ------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Username           | `users/yswnthdev.nix`        | Rename the file to `users/<you>.nix`, and inside change `users.users.yswnthdev` and `description`              |
 | Username import    | `hosts/nixos/default.nix`    | Change `../../users/yswnthdev.nix` to `../../users/<you>.nix`                                                  |
+| Username (Ghostty) | `modules/desktop/ghostty.nix` | Change `user = "yswnthdev";`                                                                                  |
 | Time zone          | `modules/core/locale.nix`    | `time.timeZone`, e.g. `"Europe/Berlin"` ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) |
 | Language / formats | `modules/core/locale.nix`    | `en_IN` → e.g. `en_US.UTF-8`                                                                                   |
 | Keyboard layout    | `modules/desktop/plasma.nix` | `layout = "us";`                                                                                               |
@@ -259,7 +260,7 @@ Example: installing a new program.
 > Always `git add` new files before `build`. Flakes ignore files git doesn't know about.
 
 To change the prompt or terminal look, edit `config/starship/starship.toml` or
-`config/wezterm/wezterm.lua`, then `rebuild`. Editing the copies in `~/.config`
+`config/wezterm/wezterm.lua` or `config/ghostty/config`, then `rebuild`. Editing the copies in `~/.config`
 has no effect.
 
 ### Undoing a bad change
@@ -285,7 +286,7 @@ Versions older than 14 days are deleted automatically every week.
 │   └── hardware-configuration.nix  this PC's disks (replaced on every new PC)
 ├── modules/
 │   ├── core/                     boot, Nix settings, time/language, network, basic tools
-│   ├── desktop/                  Plasma, fonts, WezTerm
+│   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty
 │   ├── development/              programming languages, VS Code, Bruno
 │   ├── hardware/                 audio
 │   ├── services/                 SSH, printing
@@ -294,7 +295,8 @@ Versions older than 14 days are deleted automatically every week.
 ├── users/yswnthdev.nix           user account
 └── config/                       app config files, used as-is
     ├── starship/starship.toml
-    └── wezterm/wezterm.lua
+    ├── wezterm/wezterm.lua
+    └── ghostty/config
 ```
 
 ### Adding another PC

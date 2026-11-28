@@ -28,8 +28,5 @@
     btop
     eza
     tealdeer
-
-    # Terminals
-    ghostty
   ];
 }
