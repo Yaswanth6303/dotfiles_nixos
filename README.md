@@ -207,15 +207,20 @@ After logging back in, open Konsole and do these once:
    git commit -m "Use hardware config for new PC"
    git push
    ```
-6. **Java (SDKMAN).** Install SDKMAN, then a JDK:
+6. **Java (SDKMAN).** Install SDKMAN (skipped if it's already there), then a JDK:
    ```bash
-   curl -s "https://get.sdkman.io?rcupdate=false" | bash
+   ls ~/.sdkman 2>/dev/null || curl -s "https://get.sdkman.io?rcupdate=false" | bash
    ```
-   Open a new terminal, then:
+   Open a new terminal, then install Java, Maven and Gradle:
    ```bash
    sdk install java
-   java -version
+   sdk install maven
+   sdk install gradle
+   java -version && mvn -version && gradle --version
    ```
+   Other versions side by side: `sdk list java` to see them,
+   `sdk install java <version>` to add one, `sdk use java <version>` to switch in
+   the current terminal (same for `maven` and `gradle`).
    `rcupdate=false` stops the installer from editing `~/.zshrc`/`~/.bashrc`;
    this config already loads SDKMAN in every shell. Do this before step 8 so
    Mason can install the Java tools.
@@ -229,6 +234,18 @@ After logging back in, open Konsole and do these once:
 8. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
    and formatters by itself (first start takes a few minutes; wait until the
    Lazy and Mason windows finish, then restart `nvim`).
+
+### Check that everything works
+
+```bash
+echo $SHELL                        # ends in /zsh
+readlink ~/.config/nvim            # /home/yswnthdev/nix/config/nvim
+readlink ~/.config/tmux/tmux.conf  # /home/yswnthdev/nix/config/tmux/tmux.conf
+bat ~/nix/flake.nix                # Tokyo Night colours
+java -version && mvn -version && gradle --version && cargo --version && go version && typst --version
+```
+
+If a line doesn't print what the comment says, see [Troubleshooting](#troubleshooting).
 
 That's it. The setup is complete.
 
@@ -375,6 +392,10 @@ To keep several PCs in one repo instead of replacing the hardware file:
 | Can't log in after the first rebuild                         | The installer username wasn't `yswnthdev`. Reboot, pick an older entry in the boot menu, log in, then fix the username as in [Using this repo as your own](#using-this-repo-as-your-own).                                            |
 | Boot stops saying it can't find the disk                     | Encryption lines are missing (step 3, check B). Reboot, pick an older boot entry, add the lines, `rebuild`.                                                                                                                          |
 | Neovim/tmux don't use the repo config | `~/.config/nvim` or `~/.config/tmux/tmux.conf` already existed, so the link wasn't made. Move it away (`mv ~/.config/nvim ~/.config/nvim.bak`), then `rebuild`. |
+| `java` / `mvn` / `gradle`: command not found | SDKMAN or the JDK isn't installed yet, or the terminal is older than the install. Do step 5.6, then open a new terminal. |
+| `java` fails with "No such file or directory" | The downloaded JDK can't find its system libraries. Check `programs.nix-ld.enable = true;` is in `modules/shell/neovim.nix` and you have rebuilt since. |
+| `pay-respects: nix-locate or nix-search is required` | Harmless. It appears when you type a command that doesn't exist; pay-respects just can't suggest which package has it. |
+| `readlink ~/.config/nvim` prints nothing | `~/.config/nvim` is a normal folder, not the link. `mv ~/.config/nvim ~/.config/nvim.bak`, then `rebuild`. |
 | Prompt shows boxes instead of icons                          | Set the terminal font to **JetBrainsMono Nerd Font** (step 5).                                                                                                                                                                       |
 | `permission denied` when running `docker`                    | Log out and back in once, so your user's Docker access takes effect.                                                                                                                                                                 |
 | Disk is getting full                                         | `sudo nix-collect-garbage -d` (removes old versions) and `docker system prune -a`.                                                                                                                                                   |
