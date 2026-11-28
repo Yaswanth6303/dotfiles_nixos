@@ -25,6 +25,9 @@
     # Rust (rustup manages toolchains: run `rustup default stable` once)
     rustup
 
+    # Kubernetes
+    kubectl
+
     # Go
     go
     gopls

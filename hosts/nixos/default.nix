@@ -22,8 +22,11 @@
     ../../modules/services/printing.nix
 
     ../../modules/shell/aliases.nix
+    ../../modules/shell/zsh.nix
+    ../../modules/shell/bat.nix
     ../../modules/shell/starship.nix
     ../../modules/shell/tools.nix
+    ../../modules/shell/yazi.nix
 
     ../../modules/development/languages.nix
     ../../modules/development/apps.nix

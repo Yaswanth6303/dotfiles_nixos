@@ -3,6 +3,8 @@
 {
   programs.firefox.enable = true;
 
+  environment.variables.EDITOR = "nvim";
+
   environment.systemPackages = with pkgs; [
     # CLI essentials
     curl

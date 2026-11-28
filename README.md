@@ -31,8 +31,8 @@ languages, terminal and settings every time.
 | Area        | Included                                                                              |
 | ----------- | ------------------------------------------------------------------------------------- |
 | Desktop     | KDE Plasma 6, PipeWire audio, printing, JetBrains Mono + Nerd Font                    |
-| Terminal    | WezTerm and Ghostty (with configs), Starship prompt, tmux, zoxide, direnv                 |
-| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat, eza, btop, tldr, neovim                      |
+| Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux, zoxide, direnv                 |
+| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, neovim, kubectl                      |
 | Languages   | gcc, make, Node.js, pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, language servers |
 | Apps        | Firefox, VS Code, Bruno, Kate                                                         |
 | Services    | SSH server, Docker, firewall                                                          |
@@ -242,8 +242,21 @@ After the first setup, use these shortcuts in any terminal:
 | `update`  | Updates all packages to the latest versions (then run `build` and `rebuild`) |
 | `nconf`   | Opens the host config in Neovim                                              |
 | `nflake`  | Opens `flake.nix` in Neovim                                                  |
+| `lg`      | Opens lazygit                                                                |
+| `ls` / `l` | Lists files with icons / with details, git status and hidden files           |
+| `lt` / `ltree` | Shows a folder tree, 2 levels deep (with / without details)                  |
+| `y`       | Opens Yazi; on quit, the terminal moves to the folder you were in                                                                |
 | `cl`      | Clears the screen                                                            |
 | `e`       | Closes the terminal                                                          |
+
+Also available, same as on macOS:
+
+| Group | Shortcuts |
+|---|---|
+| Git | `gst` status, `gadd` add, `ga` add -p, `gc "msg"` commit, `gca "msg"` commit all, `gp` push, `gpu` pull, `gco` checkout, `gcoall` discard changes, `gb` / `gba` branches, `gdiff`, `glog` graph log, `gr` remote, `gre` reset |
+| Dev | `nd` / `bd` / `pd` run dev with npm / bun / pnpm, `ci` cargo init, `cr` cargo run, `k` kubectl |
+| Navigation | `cd` uses zoxide (jumps to frequent folders), `fzf-preview` fuzzy-find files with previews |
+| Shell | **Ctrl+R** history (Atuin), **Ctrl+T** find file, **Alt+C** jump to folder, **Tab** fuzzy completion (fzf-tab), `f` fix the last failed command |
 
 ### Making a change
 
@@ -260,7 +273,7 @@ Example: installing a new program.
 > Always `git add` new files before `build`. Flakes ignore files git doesn't know about.
 
 To change the prompt or terminal look, edit `config/starship/starship.toml` or
-`config/wezterm/wezterm.lua` or `config/ghostty/config`, then `rebuild`. Editing the copies in `~/.config`
+`config/wezterm/wezterm.lua`, `config/ghostty/config` or `config/yazi/`, then `rebuild`. Editing the copies in `~/.config`
 has no effect.
 
 ### Undoing a bad change
@@ -290,12 +303,13 @@ Versions older than 14 days are deleted automatically every week.
 │   ├── development/              programming languages, VS Code, Bruno
 │   ├── hardware/                 audio
 │   ├── services/                 SSH, printing
-│   ├── shell/                    shortcuts, Starship, direnv/zoxide/tmux
+│   ├── shell/                    zsh, shortcuts, Starship, Yazi, direnv/zoxide/tmux
 │   └── virtualisation/           Docker
 ├── users/yswnthdev.nix           user account
 └── config/                       app config files, used as-is
     ├── starship/starship.toml
     ├── wezterm/wezterm.lua
+    ├── yazi/                     yazi.toml, keymap.toml, theme.toml, flavors
     └── ghostty/config
 ```
 
