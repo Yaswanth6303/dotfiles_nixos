@@ -3,6 +3,10 @@
 {
   time.timeZone = "Asia/Kolkata";
 
+  # glibc's list names Indian English "en_IN/UTF-8" (no ".UTF-8" in the name), so build that
+  # one explicitly. Programs still get "en_IN.UTF-8", which glibc maps to it, and which tools
+  # like btop need to see in the name to know the terminal is UTF-8.
+  i18n.supportedLocales = ["C.UTF-8/UTF-8" "en_US.UTF-8/UTF-8" "en_IN/UTF-8"];
   i18n.defaultLocale = "en_IN.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_IN.UTF-8";
