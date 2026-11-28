@@ -38,7 +38,9 @@ languages, terminal and settings every time.
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, kubectl                      |
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, VS Code, Bruno, opencode, herdr, Kate                                                         |
+| Apps        | Firefox, Brave, Bitwarden, Keyguard, Obsidian, OBS Studio, LocalSend, Junction, Kate |
+| Chat        | Discord, Telegram, WhatsApp (ZapZap) |
+| Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Services    | SSH server, Docker, firewall                                                          |
 | Safety net  | GitHub Actions checks the whole config on every push                                  |
 | Maintenance | Weekly auto-upgrade, weekly update pull request, old versions cleaned up (14 days kept), zram swap, max 10 boot entries |
@@ -100,10 +102,10 @@ Start/Meta key and type `konsole`) and run:
 [ -d /sys/firmware/efi ] && echo "UEFI: OK" || echo "Legacy BIOS: this config won't boot"
 ```
 
-> **Any CPU works.** This config runs on both x86_64 (Intel/AMD) and ARM (aarch64)
-> PCs. The CPU type comes from `hardware-configuration.nix`, which you replace in
-> step 3, so nothing else needs to change. If the PC has an **NVIDIA** graphics
-> card, see [NVIDIA graphics](#nvidia-graphics) before step 4.
+> **Built for x86_64 (Intel/AMD) PCs.** The CPU type comes from
+> `hardware-configuration.nix`, which you replace in step 3. On an ARM (aarch64) PC,
+> remove `discord` from `modules/desktop/apps.nix` first (it has no ARM build). If the
+> PC has an **NVIDIA** graphics card, see [NVIDIA graphics](#nvidia-graphics) before step 4.
 
 ### Step 2: Download this repo
 
@@ -232,7 +234,7 @@ After logging back in, open Konsole and do these once:
    `sdk install java <version>` to add one, `sdk use java <version>` to switch in
    the current terminal (same for `maven` and `gradle`).
    `rcupdate=false` stops the installer from editing `~/.zshrc`/`~/.bashrc`;
-   this config already loads SDKMAN in every shell. Do this before step 9 so
+   this config already loads SDKMAN in every shell. Do this before step 10 so
    Mason can install the Java tools.
 7. **Node.js (nvm).** Install nvm (latest release, skipped if it's already there),
    then the current LTS Node.js:
@@ -247,15 +249,23 @@ After logging back in, open Konsole and do these once:
    ```
    Other versions: `nvm install 20`, then `nvm use 20` to switch in the current
    terminal. A project's `.nvmrc` file is picked up by `nvm use`. Do this before
-   step 9 so Mason can install its npm-based tools.
-8. **tmux plugins.** Install the plugin manager, then the plugins:
+   step 10 so Mason can install its npm-based tools.
+8. **Claude Code and herdr.** Both come from their official installers, put the
+   program in `~/.local/bin` (already on your PATH) and keep themselves up to date:
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   curl -fsSL https://herdr.dev/install.sh | sh
+   ```
+   Open a new terminal, then `claude` to log in and `herdr --version` to check.
+   Update later with `claude update` and `herdr update`.
+9. **tmux plugins.** Install the plugin manager, then the plugins:
    ```bash
    git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
    tmux
    ```
    Inside tmux press **Ctrl+A**, then **Shift+I**, and wait until it says the
    plugins are installed.
-9. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
+10. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
    and formatters by itself (first start takes a few minutes; wait until the
    Lazy and Mason windows finish, then restart `nvim`).
 

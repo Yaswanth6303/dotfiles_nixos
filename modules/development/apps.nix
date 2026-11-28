@@ -1,14 +1,25 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: let
-  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-in {
+# Claude Code and herdr come from their official curl installers (see README step 5),
+# install into ~/.local/bin and update themselves; nix-ld (neovim.nix) lets them run.
+{pkgs, ...}: {
+  # Put ~/.local/bin on PATH, where the curl installers put `claude` and `herdr`.
+  environment.localBinInPath = true;
+
   environment.systemPackages = with pkgs; [
-    unstable.herdr # agent multiplexer for the terminal (not in 26.05 yet, so from unstable)
-    bruno
+    # AI
     opencode # AI coding agent (tmux: Ctrl+A, Ctrl+O)
+
+    # Editors and IDEs
     vscode
+    zed-editor
+    sublime4
+    # Eclipse for Enterprise Java. Spring Tools: Help -> Eclipse Marketplace -> "Spring Tools".
+    eclipses.eclipse-jee
+
+    # API and databases
+    bruno
+    beekeeper-studio
   ];
+
+  # Sublime Text 4 still links OpenSSL 1.1 (end-of-life). Allowed for Sublime only.
+  nixpkgs.config.permittedInsecurePackages = ["openssl-1.1.1w"];
 }

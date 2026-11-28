@@ -4,9 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
-    # Newer packages that the stable release doesn't have yet (used only where named, e.g. herdr)
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-
     # Encrypted secrets in the repo (modules/core/secrets.nix)
     sops-nix = {
       url = "github:Mic92/sops-nix";

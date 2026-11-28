@@ -20,6 +20,7 @@
     ../../modules/desktop/fonts.nix
     ../../modules/desktop/wezterm.nix
     ../../modules/desktop/ghostty.nix
+    ../../modules/desktop/apps.nix
 
     ../../modules/hardware/audio.nix
     ../../modules/hardware/firmware.nix
