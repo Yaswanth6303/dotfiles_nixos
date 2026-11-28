@@ -38,7 +38,7 @@ return {
     end,
     opts = {
       -- Open preview in default browser
-      open_cmd = "open %s",
+      open_cmd = "xdg-open %s",
       -- Sync cursor position between editor and preview
       follow_cursor = true,
       -- Dependencies path (uses bundled binary)

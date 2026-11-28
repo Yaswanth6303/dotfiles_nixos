@@ -185,8 +185,11 @@ vim.lsp.config("jinja_lsp", {
 --------------------------------------------------------------------------------
 -- C / C++
 --------------------------------------------------------------------------------
--- query-driver lets clangd ask g++-16 for its include paths (see ~/Library/Preferences/clangd/config.yaml)
-vim.lsp.config("clangd", { cmd = { "clangd", "--query-driver=/opt/homebrew/bin/g++-*" } })
+-- macOS: query-driver lets clangd ask Homebrew's g++ for its include paths
+-- (see ~/Library/Preferences/clangd/config.yaml). NixOS's clang-tools clangd is already wrapped with them.
+if vim.fn.has "mac" == 1 then
+  vim.lsp.config("clangd", { cmd = { "clangd", "--query-driver=/opt/homebrew/bin/g++-*" } })
+end
 
 --------------------------------------------------------------------------------
 -- Markdown / XML

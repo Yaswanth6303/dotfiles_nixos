@@ -1,6 +1,6 @@
 {...}: {
   virtualisation.docker = {
     enable = true;
-    autoPrune.enable = false; # weekly cleanup of unused images/containers
+    autoPrune.enable = false; # no automatic cleanup; run `docker system prune -a` by hand
   };
 }

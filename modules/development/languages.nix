@@ -7,11 +7,12 @@
     gnumake
     clang-tools # clangd for C/C++ (Mason has no Linux ARM build)
 
+    # Language servers and formatters (ts_ls, lua_ls, gopls, stylua, ...) come from Mason in
+    # Neovim (config/nvim/lua/configs/mason-config.lua), not from here.
+
     # JavaScript / TypeScript (Node.js itself comes from nvm, see node.nix)
     bun
     pnpm
-    typescript-language-server
-    vscode-langservers-extracted
 
     # Python
     python3
@@ -19,8 +20,6 @@
 
     # Lua
     lua
-    lua-language-server
-    stylua
 
     # Rust (rustup manages toolchains: run `rustup default stable` once)
     rustup
@@ -30,7 +29,6 @@
 
     # Go
     go
-    gopls
 
     # LaTeX (for compiling documents; texlab itself comes from Mason)
     texliveSmall

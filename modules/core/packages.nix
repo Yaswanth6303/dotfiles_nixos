@@ -11,6 +11,7 @@
     vim
     wget
     unzip
+    dnsutils # dig (fzf preview for `ssh **<Tab>`)
     wl-clipboard # Neovim clipboard on Wayland
 
     # Search

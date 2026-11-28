@@ -55,7 +55,7 @@ end, { desc = "Format file with conform" })
 
 -- Windows / tabs
 -- Ctrl+h/j/k/l: move between Neovim splits, terminals and tmux panes (vim-tmux-navigator; tmux side
--- in tmux/.config/tmux/tmux.conf). Replaces NvChad's window-only versions; in terminals it leaves
+-- in config/tmux/tmux.conf). Replaces NvChad's window-only versions; in terminals it leaves
 -- insert mode first, so no <C-x> needed.
 for key, dir in pairs { h = "Left", j = "Down", k = "Up", l = "Right" } do
   local cmd = "<cmd>TmuxNavigate" .. dir .. "<cr>"

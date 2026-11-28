@@ -1,0 +1,11 @@
+# Who can decrypt secrets/*.yaml. Public keys only, safe to commit.
+#   me:    personal key in ~/.config/sops/age/keys.txt (edit secrets with `sops`)
+#   nixos: this PC's SSH host key (decrypts at boot), from `ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub`
+# After adding a key here, run `sops updatekeys secrets/secrets.yaml`.
+keys:
+  - &me age126rjjhd35v9ldskexln4l69p5xnef0net5d32smyqe0pay3ju4dqf72vn8
+  - &nixos age1rvvch3cwp696rc824u9tr778u5zehzzfjad90gmxv4yadrqr0sxsjwmtsy
+creation_rules:
+  - path_regex: secrets/.*\.yaml$
+    key_groups:
+      - age: [*me, *nixos]

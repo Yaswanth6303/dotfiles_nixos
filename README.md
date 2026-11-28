@@ -41,7 +41,7 @@ languages, terminal and settings every time.
 | Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
-| Services    | SSH server, Tailscale, Docker, firewall                                                          |
+| Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, Docker, firewall                                                          |
 | Safety net  | GitHub Actions checks the whole config on every push                                  |
 | Maintenance | Weekly auto-upgrade, weekly update pull request, old versions cleaned up (14 days kept), zram swap, max 10 boot entries |
 | Extras      | Encrypted secrets (sops-nix), `nix-locate` package search                             |
@@ -69,6 +69,9 @@ You need:
 - A PC that boots with **UEFI**.
 - At least **20 GB** of free disk (40 GB or more if you'll use Docker a lot).
 - A USB stick (2 GB+) and an internet connection.
+- Your **age key** (`keys.txt`, backed up in Bitwarden), or the old PC still running.
+  It's needed in [step 3b](#step-3b-let-this-pc-unlock-the-secrets) so this PC can
+  unlock the encrypted secrets (your GitHub SSH key).
 
 ### Step 1: Install NixOS
 
@@ -109,10 +112,11 @@ Start/Meta key and type `konsole`) and run:
 
 ### Step 2: Download this repo
 
-Git isn't installed yet. This command gives you a temporary shell that has it:
+Git isn't installed yet. This command gives you a temporary shell that has it
+(plus the two tools step 3b needs):
 
 ```bash
-nix-shell -p git
+nix-shell -p git sops ssh-to-age
 ```
 
 Your prompt changes to `[nix-shell:~]$`. **Stay in this shell until step 4 is done.**
@@ -162,6 +166,57 @@ the system needs them to unlock the disk at boot:
 > If you skip this on an encrypted install, the PC stops at boot saying it can't
 > find the disk. See [Troubleshooting](#troubleshooting) for how to recover.
 
+### Step 3b: Let this PC unlock the secrets
+
+Your GitHub SSH key is stored in the repo **encrypted** (see [Secrets](#secrets)).
+This new PC can't open it yet: it has to be added to the list of allowed PCs first.
+**Skip this step and step 4 fails** with an error about `github_ssh_key` / sops.
+
+**1. Create this PC's SSH host key** (normally made when the SSH server first starts,
+which hasn't happened yet), and print it in the form sops uses:
+
+```bash
+sudo ssh-keygen -A
+ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+It prints one line starting with `age1…`. That's this PC's public key; it's safe to share.
+
+**2. Add it to `.sops.yaml`** with `nano ~/nix/.sops.yaml`:
+
+- **Replacing the old PC** (same `hosts/nixos`): replace the `age1…` on the `&nixos` line
+  with the new one.
+- **Keeping both PCs** (see [Adding another PC](#adding-another-pc)): add a new line under
+  `keys:` such as `- &laptop age1…`, and add `*laptop` to the `age: [*me, *nixos]` list.
+
+Save with **Ctrl+O, Enter**, exit with **Ctrl+X**.
+
+**3. Re-encrypt the secrets for the new key.** This needs your **age key**. Pick one:
+
+- **Old PC still running (easiest, nothing to copy):** make the same `.sops.yaml` edit
+  there, then on the old PC run:
+  ```bash
+  cd ~/nix && sops updatekeys -y secrets/secrets.yaml
+  git add -A && git commit -m "Allow new PC to decrypt secrets" && git push
+  ```
+  Back on the new PC: `cd ~/nix && git checkout .sops.yaml && git pull`.
+- **No old PC:** copy `keys.txt` from Bitwarden onto this PC, then re-encrypt here:
+  ```bash
+  mkdir -p ~/.config/sops/age && nano ~/.config/sops/age/keys.txt   # paste, save, exit
+  chmod 600 ~/.config/sops/age/keys.txt
+  cd ~/nix && sops updatekeys -y secrets/secrets.yaml
+  ```
+  (Commit and push it in step 5, once GitHub login works.)
+
+**4. Check it worked.** This prints only the secret names, never the values:
+
+```bash
+sops decrypt --extract '["github_ssh_key"]' secrets/secrets.yaml >/dev/null && echo "secrets: OK"
+```
+
+Without the age key on this PC, this check fails even when everything is right (only the
+PC itself can decrypt, at boot). In that case just go on to step 4.
+
 ### Step 4: Apply the config
 
 First, test that everything builds. This changes nothing on the system:
@@ -194,22 +249,24 @@ After logging back in, open Konsole and do these once:
 1. **Terminal font.** In Konsole: _Settings → Edit Current Profile → Appearance →
    Font_, choose **JetBrainsMono Nerd Font**. Without it the prompt shows boxes
    instead of icons. WezTerm and Ghostty already use the right font.
-2. **Rust.** Install the compiler (rustup is installed, the toolchain is not):
+2. **Rust.** Install the compiler (rustup is installed, the toolchain is not;
+   rust-analyzer comes from Mason in Neovim):
    ```bash
    rustup default stable
-   rustup component add rust-analyzer
    ```
 3. **Git identity.** Needed before you can commit anything:
    ```bash
    git config --global user.name "Your Name"
    git config --global user.email "you@example.com"
    ```
-4. **GitHub login** (only needed to push changes to your own repo):
+4. **GitHub login.** `git push` over SSH already works: your GitHub SSH key came
+   from the secrets (`~/.ssh/github_personal`). Check with `ssh -T git@github.com`
+   (it greets you by username). For the `gh` CLI (PRs, issues), also run:
    ```bash
    gh auth login
    ```
-   Pick **GitHub.com → SSH → Generate a new SSH key → Login with a web browser**,
-   and follow the prompts.
+   Pick **GitHub.com → SSH → skip uploading a key** (choose `github_personal` or
+   "Skip") **→ Login with a web browser**. Don't generate a new key.
 5. **Save this PC's hardware file** to the repo (repo owner only; this replaces the
    previous PC's file, see [Adding another PC](#adding-another-pc) to keep both):
    ```bash
@@ -250,7 +307,8 @@ After logging back in, open Konsole and do these once:
    Other versions: `nvm install 20`, then `nvm use 20` to switch in the current
    terminal. A project's `.nvmrc` file is picked up by `nvm use`. Do this before
    step 11 so Mason can install its npm-based tools.
-8. **Tailscale.** Connect this PC to your tailnet (opens a login link):
+8. **Tailscale.** Connect this PC to your tailnet (opens a login link). Tailscale SSH is
+   switched on by the config, so your other tailnet devices can then `ssh yswnthdev@<this-pc>`:
    ```bash
    sudo tailscale up
    tailscale status
@@ -400,39 +458,35 @@ Passwords and API keys can live in the repo **encrypted** with
 [sops-nix](https://github.com/Mic92/sops-nix). Each PC decrypts them with its own SSH
 host key at boot; on GitHub they're unreadable.
 
-**One-time setup:**
+Already set up in this repo:
 
-```bash
-# Your personal key, used to edit secrets
-mkdir -p ~/.config/sops/age
-age-keygen -o ~/.config/sops/age/keys.txt        # prints "Public key: age1..."
+| File | What it is |
+| --- | --- |
+| `.sops.yaml` | Who can decrypt: your personal key (`&me`) and this PC's host key (`&nixos`). Public keys only. |
+| `secrets/secrets.yaml` | The encrypted secrets. Currently: `github_ssh_key` (your GitHub SSH private key). |
+| `~/.config/sops/age/keys.txt` | Your **private** key, never committed. Lets you edit secrets. |
 
-# This PC's key, used to decrypt at boot
-ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub   # prints "age1..."
-```
-
-Create `~/nix/.sops.yaml` with both public keys:
-
-```yaml
-keys:
-  - &me age1...your-key...
-  - &nixos age1...pc-key...
-creation_rules:
-  - path_regex: secrets/.*\.yaml$
-    key_groups:
-      - age: [*me, *nixos]
-```
+> **Back up `~/.config/sops/age/keys.txt`** (e.g. in Bitwarden). Without it you can't edit
+> secrets on a new PC; the PCs themselves still decrypt with their host keys.
 
 **Adding a secret:**
 
-1. `mkdir -p ~/nix/secrets && sops ~/nix/secrets/secrets.yaml`, then type
-   e.g. `github_token: ghp_...` and save. The file is stored encrypted.
-2. In `modules/core/secrets.nix`, add:
+1. `sops ~/nix/secrets/secrets.yaml`, add e.g. `github_token: ghp_...` and save.
+   The file stays encrypted on disk.
+2. In `modules/core/secrets.nix`, declare it:
    ```nix
-   sops.defaultSopsFile = ../../secrets/secrets.yaml;
-   sops.secrets.github_token.owner = username; # add `username` to the file's arguments
+   sops.secrets.github_token.owner = username; # omit `.owner = username` for root-only
    ```
 3. `git add -A`, `build`, `rebuild`. The value is now in `/run/secrets/github_token`.
+
+**Stored secrets and where they end up:**
+
+| Secret | Appears at | Used by |
+| --- | --- | --- |
+| `github_ssh_key` | `~/.ssh/github_personal` | `git push`/`pull` to GitHub (host set in `modules/services/openssh.nix`) |
+
+**On a new PC** (or after reinstalling, since the host key changes), follow
+[step 3b](#step-3b-let-this-pc-unlock-the-secrets) before the first rebuild.
 
 ---
 
@@ -451,7 +505,7 @@ creation_rules:
 │   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty
 │   ├── development/              programming languages, VS Code, Bruno
 │   ├── hardware/                 audio, firmware, Bluetooth, NVIDIA (opt-in)
-│   ├── services/                 SSH, printing
+│   ├── services/                 SSH (Tailscale only), printing, Tailscale
 │   ├── shell/                    zsh, shortcuts, Starship, Yazi, Neovim, tmux, direnv/zoxide
 │   └── virtualisation/           Docker
 ├── users/default.nix             user account (login name is set in flake.nix)
@@ -487,12 +541,13 @@ To keep several PCs in one repo instead of replacing the hardware file:
 3. In `flake.nix`, add next to the existing entry:
    ```nix
    nixosConfigurations.<pc-name> = nixpkgs.lib.nixosSystem {
-     specialArgs = {inherit username;};
+     specialArgs = {inherit username inputs;};
      modules = [./hosts/<pc-name>];
    };
    ```
-4. On that PC, use `#<pc-name>` instead of `#nixos` in the commands
-   (and in `modules/shell/aliases.nix`).
+4. On that PC, use `#<pc-name>` instead of `#nixos` in the first-install commands
+   (`build` and `rebuild` pick the host by hostname automatically). Add its host key to
+   `.sops.yaml` too, see [Secrets](#secrets).
 
 ---
 
@@ -505,13 +560,14 @@ To keep several PCs in one repo instead of replacing the hardware file:
 | `git: command not found` in steps 2–4                        | You left the temporary shell. Run `nix-shell -p git` again.                                                                                                                                                                          |
 | Error mentions `vscode` or `bruno` "not available" (ARM PCs) | Delete that line from `modules/development/apps.nix` and build again.                                                                                                                                                                |
 | Installed a newer NixOS than 26.05                           | Keep the installer's `stateVersion` (step 3), and in `flake.nix` change `nixos-26.05` to your version (e.g. `nixos-26.11`). Then run `nix flake update --extra-experimental-features "nix-command flakes"` in `~/nix` before step 4. |
+| Step 4 fails mentioning `sops`, `github_ssh_key` or "failed to decrypt" | This PC's key isn't allowed to open the secrets yet. Do [step 3b](#step-3b-let-this-pc-unlock-the-secrets), then build again. |
+| `ssh -T git@github.com` says `Permission denied (publickey)` | Check `ls -l ~/.ssh/github_personal` points to `/run/secrets/github_ssh_key` (sops-nix replaces any normal file there at each rebuild). If it doesn't, run `sudo systemctl status sops-install-secrets` or check the `rebuild` output for sops errors. |
 | Can't log in after the first rebuild                         | The installer username wasn't `yswnthdev`. Reboot, pick an older entry in the boot menu, log in, then fix the username as in [Using this repo as your own](#using-this-repo-as-your-own).                                            |
 | Boot stops saying it can't find the disk                     | Encryption lines are missing (step 3, check B). Reboot, pick an older boot entry, add the lines, `rebuild`.                                                                                                                          |
 | Neovim/tmux don't use the repo config | `~/.config/nvim` or `~/.config/tmux/tmux.conf` already existed, so the link wasn't made. Move it away (`mv ~/.config/nvim ~/.config/nvim.bak`), then `rebuild`. |
 | `java` / `mvn` / `gradle`: command not found | SDKMAN or the JDK isn't installed yet, or the terminal is older than the install. Do step 5.6, then open a new terminal. |
 | `node` / `npm`: command not found | nvm or Node.js isn't installed yet, or the terminal is older than the install. Do step 5.7, then open a new terminal. |
 | `java` fails with "No such file or directory" | The downloaded JDK can't find its system libraries. Check `programs.nix-ld.enable = true;` is in `modules/shell/neovim.nix` and you have rebuilt since. |
-| `pay-respects: nix-locate or nix-search is required` | Harmless. It appears when you type a command that doesn't exist; pay-respects just can't suggest which package has it. |
 | `readlink ~/.config/nvim` prints nothing | `~/.config/nvim` is a normal folder, not the link. `mv ~/.config/nvim ~/.config/nvim.bak`, then `rebuild`. |
 | Prompt shows boxes instead of icons                          | Set the terminal font to **JetBrainsMono Nerd Font** (step 5).                                                                                                                                                                       |
 | `permission denied` when running `docker`                    | Log out and back in once, so your user's Docker access takes effect.                                                                                                                                                                 |
