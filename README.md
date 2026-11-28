@@ -41,7 +41,7 @@ languages, terminal and settings every time.
 | Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
-| Services    | SSH server, Docker, firewall                                                          |
+| Services    | SSH server, Tailscale, Docker, firewall                                                          |
 | Safety net  | GitHub Actions checks the whole config on every push                                  |
 | Maintenance | Weekly auto-upgrade, weekly update pull request, old versions cleaned up (14 days kept), zram swap, max 10 boot entries |
 | Extras      | Encrypted secrets (sops-nix), `nix-locate` package search                             |
@@ -234,7 +234,7 @@ After logging back in, open Konsole and do these once:
    `sdk install java <version>` to add one, `sdk use java <version>` to switch in
    the current terminal (same for `maven` and `gradle`).
    `rcupdate=false` stops the installer from editing `~/.zshrc`/`~/.bashrc`;
-   this config already loads SDKMAN in every shell. Do this before step 10 so
+   this config already loads SDKMAN in every shell. Do this before step 11 so
    Mason can install the Java tools.
 7. **Node.js (nvm).** Install nvm (latest release, skipped if it's already there),
    then the current LTS Node.js:
@@ -249,8 +249,13 @@ After logging back in, open Konsole and do these once:
    ```
    Other versions: `nvm install 20`, then `nvm use 20` to switch in the current
    terminal. A project's `.nvmrc` file is picked up by `nvm use`. Do this before
-   step 10 so Mason can install its npm-based tools.
-8. **Claude Code and herdr.** Both come from their official installers, put the
+   step 11 so Mason can install its npm-based tools.
+8. **Tailscale.** Connect this PC to your tailnet (opens a login link):
+   ```bash
+   sudo tailscale up
+   tailscale status
+   ```
+9. **Claude Code and herdr.** Both come from their official installers, put the
    program in `~/.local/bin` (already on your PATH) and keep themselves up to date:
    ```bash
    curl -fsSL https://claude.ai/install.sh | bash
@@ -258,14 +263,14 @@ After logging back in, open Konsole and do these once:
    ```
    Open a new terminal, then `claude` to log in and `herdr --version` to check.
    Update later with `claude update` and `herdr update`.
-9. **tmux plugins.** Install the plugin manager, then the plugins:
+10. **tmux plugins.** Install the plugin manager, then the plugins:
    ```bash
    git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
    tmux
    ```
    Inside tmux press **Ctrl+A**, then **Shift+I**, and wait until it says the
    plugins are installed.
-10. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
+11. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
    and formatters by itself (first start takes a few minutes; wait until the
    Lazy and Mason windows finish, then restart `nvim`).
 

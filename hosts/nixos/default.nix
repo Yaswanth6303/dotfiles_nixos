@@ -29,6 +29,7 @@
 
     ../../modules/services/openssh.nix
     ../../modules/services/printing.nix
+    ../../modules/services/tailscale.nix
 
     ../../modules/shell/aliases.nix
     ../../modules/shell/zsh.nix
