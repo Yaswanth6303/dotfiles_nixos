@@ -11,6 +11,10 @@
     ../../modules/core/locale.nix
     ../../modules/core/networking.nix
     ../../modules/core/packages.nix
+    ../../modules/core/memory.nix
+    ../../modules/core/secrets.nix
+    ../../modules/core/nix-index.nix
+    ../../modules/core/auto-upgrade.nix
 
     ../../modules/desktop/plasma.nix
     ../../modules/desktop/fonts.nix
@@ -19,6 +23,8 @@
 
     ../../modules/hardware/audio.nix
     ../../modules/hardware/firmware.nix
+    ../../modules/hardware/bluetooth.nix
+    # ../../modules/hardware/nvidia.nix # uncomment on a PC with an NVIDIA graphics card
 
     ../../modules/services/openssh.nix
     ../../modules/services/printing.nix
@@ -39,7 +45,7 @@
 
     ../../modules/virtualisation/docker.nix
 
-    ../../users/yswnthdev.nix
+    ../../users
   ];
 
   networking.hostName = "nixos";

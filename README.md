@@ -9,6 +9,7 @@
   <a href="https://nixos.org"><img alt="NixOS 26.05" src="https://shieldcn.dev/badge/NixOS-26.05-5277C3.svg?logo=nixos&variant=secondary" /></a>
   <a href="https://kde.org/plasma-desktop"><img alt="KDE Plasma 6" src="https://shieldcn.dev/badge/KDE_Plasma-6-1D99F3.svg?logo=kde&variant=secondary" /></a>
   <a href="https://nixos.wiki/wiki/Flakes"><img alt="Nix Flakes" src="https://shieldcn.dev/badge/Nix-Flakes-7EBAE4.svg?logo=snowflake&variant=secondary" /></a>
+  <a href="https://github.com/Yaswanth6303/dotfiles_nixos/actions/workflows/check.yml"><img alt="Config check" src="https://shieldcn.dev/github/ci/Yaswanth6303/dotfiles_nixos.svg?workflow=check.yml&variant=secondary" /></a>
   <a href="https://github.com/Yaswanth6303/dotfiles_nixos/commits/master"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/Yaswanth6303/dotfiles_nixos.svg?variant=secondary" /></a>
 </p>
 
@@ -23,6 +24,8 @@ languages, terminal and settings every time.
 - [Setting up a new PC](#setting-up-a-new-pc) (step by step)
 - [Using this repo as your own](#using-this-repo-as-your-own) (if you are not me)
 - [Daily use](#daily-use)
+- [Updates](#updates)
+- [Secrets](#secrets)
 - [Repository layout](#repository-layout)
 - [Troubleshooting](#troubleshooting)
 
@@ -30,14 +33,16 @@ languages, terminal and settings every time.
 
 | Area        | Included                                                                              |
 | ----------- | ------------------------------------------------------------------------------------- |
-| Desktop     | KDE Plasma 6, PipeWire audio, printing, JetBrains Mono + Nerd Font                    |
+| Desktop     | KDE Plasma 6, PipeWire audio, Bluetooth, printing, JetBrains Mono + Nerd Font                    |
 | Editor      | Neovim with my NvChad config (plugins, LSPs and formatters install on first start) |
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, kubectl                      |
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, VS Code, Bruno, opencode, Kate                                                         |
+| Apps        | Firefox, VS Code, Bruno, opencode, herdr, Kate                                                         |
 | Services    | SSH server, Docker, firewall                                                          |
-| Maintenance | Old versions cleaned up weekly (last 14 days kept), max 10 boot menu entries          |
+| Safety net  | GitHub Actions checks the whole config on every push                                  |
+| Maintenance | Weekly auto-upgrade, weekly update pull request, old versions cleaned up (14 days kept), zram swap, max 10 boot entries |
+| Extras      | Encrypted secrets (sops-nix), `nix-locate` package search                             |
 
 ## Words used in this guide
 
@@ -98,7 +103,7 @@ Start/Meta key and type `konsole`) and run:
 > **Any CPU works.** This config runs on both x86_64 (Intel/AMD) and ARM (aarch64)
 > PCs. The CPU type comes from `hardware-configuration.nix`, which you replace in
 > step 3, so nothing else needs to change. If the PC has an **NVIDIA** graphics
-> card, it also needs NVIDIA's driver, which this config doesn't set up yet.
+> card, see [NVIDIA graphics](#nvidia-graphics) before step 4.
 
 ### Step 2: Download this repo
 
@@ -277,17 +282,15 @@ If you are not me, fork the repo on GitHub, then change these before
 
 | What               | File                         | Change                                                                                                         |
 | ------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Username           | `users/yswnthdev.nix`        | Rename the file to `users/<you>.nix`, and inside change `users.users.yswnthdev` and `description`              |
-| Username import    | `hosts/nixos/default.nix`    | Change `../../users/yswnthdev.nix` to `../../users/<you>.nix`                                                  |
-| Username (Ghostty) | `modules/desktop/ghostty.nix` | Change `user = "yswnthdev";`                                                                                  |
-| Username (links)   | `users/yswnthdev.nix`, `modules/shell/neovim.nix`, `modules/shell/tmux.nix` | Change `yswnthdev` in the paths / `user = "yswnthdev";` |
+| Username           | `flake.nix`                  | `username = "yswnthdev";` (used everywhere else automatically)                                                  |
+| Full name          | `users/default.nix`          | `description = "Yaswanth Gudivada";`                                                                           |
 | Time zone          | `modules/core/locale.nix`    | `time.timeZone`, e.g. `"Europe/Berlin"` ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) |
 | Language / formats | `modules/core/locale.nix`    | `en_IN` → e.g. `en_US.UTF-8`                                                                                   |
 | Keyboard layout    | `modules/desktop/plasma.nix` | `layout = "us";`                                                                                               |
-| Repo URL           | Steps 2 and 5 of this README | Use your fork's URL                                                                                            |
+| Repo URL           | Steps 2 and 5 of this README, `modules/core/auto-upgrade.nix` | Use your fork's URL                                                    |
 
 Then use **your** username in the installer (Step 1) instead of `yswnthdev`.
-After editing, run `git add -A` in `~/nix` so the flake sees the renamed file.
+After editing, run `git add -A` in `~/nix` so the flake sees your changes.
 
 ---
 
@@ -325,6 +328,7 @@ Example: installing a new program.
 1. Find its name on <https://search.nixos.org/packages>.
 2. Add it to the list in `~/nix/modules/core/packages.nix`.
 3. Run `build`. If there's no error, run `rebuild`.
+   (After a push, the **Actions** tab on GitHub also shows whether the config is valid.)
 4. Save it to GitHub:
    ```bash
    cd ~/nix && git add -A && git commit -m "Add <program>" && git push
@@ -353,12 +357,77 @@ Versions older than 14 days are deleted automatically every week.
 
 ---
 
+## Updates
+
+Updates run by themselves, with a check before anything reaches your PC:
+
+1. **Every Sunday**, GitHub updates `flake.lock` (new package versions), checks that the
+   whole config still works with them, and opens a pull request
+   *"flake.lock: update inputs"*.
+2. **You merge it** on GitHub when you're happy (or close it to skip that week).
+3. **Within a week**, each PC downloads the new config from GitHub and installs it.
+   It takes effect at the **next reboot**, so nothing changes under you mid-session.
+
+To get the update right away instead: `git pull` in `~/nix`, then `rebuild`.
+To update without waiting for Sunday: run `update`, then `build` and `rebuild`, and
+commit `flake.lock`.
+
+> The auto-upgrade installs what's on GitHub, so **push your changes**. Anything only
+> on the PC is replaced at the next auto-upgrade until it's pushed.
+
+One-time GitHub setting so the pull request can be created: repo **Settings → Actions →
+General → Workflow permissions**, tick **"Allow GitHub Actions to create and approve
+pull requests"**.
+
+## Secrets
+
+Passwords and API keys can live in the repo **encrypted** with
+[sops-nix](https://github.com/Mic92/sops-nix). Each PC decrypts them with its own SSH
+host key at boot; on GitHub they're unreadable.
+
+**One-time setup:**
+
+```bash
+# Your personal key, used to edit secrets
+mkdir -p ~/.config/sops/age
+age-keygen -o ~/.config/sops/age/keys.txt        # prints "Public key: age1..."
+
+# This PC's key, used to decrypt at boot
+ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub   # prints "age1..."
+```
+
+Create `~/nix/.sops.yaml` with both public keys:
+
+```yaml
+keys:
+  - &me age1...your-key...
+  - &nixos age1...pc-key...
+creation_rules:
+  - path_regex: secrets/.*\.yaml$
+    key_groups:
+      - age: [*me, *nixos]
+```
+
+**Adding a secret:**
+
+1. `mkdir -p ~/nix/secrets && sops ~/nix/secrets/secrets.yaml`, then type
+   e.g. `github_token: ghp_...` and save. The file is stored encrypted.
+2. In `modules/core/secrets.nix`, add:
+   ```nix
+   sops.defaultSopsFile = ../../secrets/secrets.yaml;
+   sops.secrets.github_token.owner = username; # add `username` to the file's arguments
+   ```
+3. `git add -A`, `build`, `rebuild`. The value is now in `/run/secrets/github_token`.
+
+---
+
 ## Repository layout
 
 ```
 .
 ├── flake.nix                     entry point
-├── flake.lock                    exact package versions (managed by `update`)
+├── flake.lock                    exact package versions (updated by the weekly pull request or `update`)
+├── .github/workflows/            config check on every push, weekly flake.lock update
 ├── hosts/nixos/
 │   ├── default.nix               this PC: hostname, stateVersion, which modules to use
 │   └── hardware-configuration.nix  this PC's disks (replaced on every new PC)
@@ -366,11 +435,11 @@ Versions older than 14 days are deleted automatically every week.
 │   ├── core/                     boot, Nix settings, time/language, network, basic tools
 │   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty
 │   ├── development/              programming languages, VS Code, Bruno
-│   ├── hardware/                 audio
+│   ├── hardware/                 audio, firmware, Bluetooth, NVIDIA (opt-in)
 │   ├── services/                 SSH, printing
 │   ├── shell/                    zsh, shortcuts, Starship, Yazi, Neovim, tmux, direnv/zoxide
 │   └── virtualisation/           Docker
-├── users/yswnthdev.nix           user account
+├── users/default.nix             user account (login name is set in flake.nix)
 └── config/                       app config files, used as-is
     ├── starship/starship.toml
     ├── wezterm/wezterm.lua
@@ -380,6 +449,18 @@ Versions older than 14 days are deleted automatically every week.
     ├── tmux/tmux.conf            tmux, linked live, not copied
     └── bat/themes/               bat colour theme
 ```
+
+### NVIDIA graphics
+
+Intel and AMD graphics work as they are. For an NVIDIA card (x86_64 PCs):
+
+1. In `hosts/nixos/default.nix`, remove the `#` in front of
+   `../../modules/hardware/nvidia.nix`.
+2. In `modules/hardware/nvidia.nix`, set `open = false;` if the card is older than
+   RTX 20xx / GTX 16xx.
+3. Laptops with both Intel/AMD and NVIDIA graphics also need PRIME, see the link
+   in that file.
+4. `build`, then `rebuild`, then reboot.
 
 ### Adding another PC
 
@@ -391,7 +472,8 @@ To keep several PCs in one repo instead of replacing the hardware file:
 3. In `flake.nix`, add next to the existing entry:
    ```nix
    nixosConfigurations.<pc-name> = nixpkgs.lib.nixosSystem {
-     modules = [ ./hosts/<pc-name> ];
+     specialArgs = {inherit username;};
+     modules = [./hosts/<pc-name>];
    };
    ```
 4. On that PC, use `#<pc-name>` instead of `#nixos` in the commands

@@ -1,6 +1,9 @@
-{pkgs, ...}: let
-  user = "yswnthdev";
-  home = "/home/${user}";
+{
+  pkgs,
+  username,
+  ...
+}: let
+  home = "/home/${username}";
 in {
   environment.systemPackages = with pkgs; [
     neovim

@@ -1,0 +1,26 @@
+# Evaluates the whole NixOS config on every push and pull request, so mistakes
+# (typos, missing packages, packages not available for the platform) show up on
+# GitHub before you `git pull` on the machine. Nothing is built or installed.
+name: Check NixOS config
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: nix flake check
+        run: nix flake check --no-build
+
+      - name: Evaluate the full system (all packages and options)
+        run: nix eval --raw .#nixosConfigurations.nixos.config.system.build.toplevel.drvPath

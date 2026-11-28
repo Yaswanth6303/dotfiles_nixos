@@ -1,6 +1,9 @@
-{pkgs, ...}: let
-  user = "yswnthdev";
-  home = "/home/${user}";
+{
+  pkgs,
+  username,
+  ...
+}: let
+  home = "/home/${username}";
 in {
   programs.tmux.enable = true;
 
@@ -10,7 +13,7 @@ in {
   # Link only tmux.conf (from the repo, so `prefix r` reloads edits); TPM installs plugins
   # into ~/.config/tmux/plugins, which must stay a normal writable folder.
   systemd.tmpfiles.rules = [
-    "d ${home}/.config/tmux 0755 ${user} users -"
+    "d ${home}/.config/tmux 0755 ${username} users -"
     "L ${home}/.config/tmux/tmux.conf - - - - ${home}/nix/config/tmux/tmux.conf"
   ];
 }
