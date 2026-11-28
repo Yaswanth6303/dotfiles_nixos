@@ -26,7 +26,10 @@
       };
 
       nativeBuildInputs = [pkgs.autoPatchelfHook];
-      buildInputs = [pkgs.stdenv.cc.cc.lib]; # libgcc_s
+      buildInputs = with pkgs; [
+        stdenv.cc.cc.lib # libgcc_s
+        alsa-lib # libasound (DeckCraft: slide show audio)
+      ];
 
       # Loaded at run time (dlopen), so autoPatchelf can't see them: window, input, GPU, D-Bus
       runtimeDependencies = with pkgs; [

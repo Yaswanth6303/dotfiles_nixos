@@ -8,5 +8,15 @@
     "version": "0.19.1",
     "hash": "sha256-7I2MwrkgSsA9E4DOyRDe/fLohQ2T6bh9YYTq/vYZaLQ=",
     "description": "Word processor"
+  },
+  "gridcraft": {
+    "version": "0.19.1",
+    "hash": "sha256-jZe7otW7AP1p7VUGSFLB/ZFN5A1ezVXKAcjfgbgolG0=",
+    "description": "Spreadsheet (like Excel)"
+  },
+  "deckcraft": {
+    "version": "0.19.1",
+    "hash": "sha256-7HWqrvEKbcSBP36/D3/Y+YBSDFs9BRuj12IEyeXXb+o=",
+    "description": "Presentations (like PowerPoint)"
   }
 }
