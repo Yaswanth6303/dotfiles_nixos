@@ -358,7 +358,7 @@ If you are not me, fork the repo on GitHub, then change these before
 | Username           | `flake.nix`                  | `username = "yswnthdev";` (used everywhere else automatically)                                                  |
 | Full name          | `users/default.nix`          | `description = "Yaswanth Gudivada";`                                                                           |
 | Time zone          | `modules/core/locale.nix`    | `time.timeZone`, e.g. `"Europe/Berlin"` ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) |
-| Language / formats | `modules/core/locale.nix`    | `en_IN` → e.g. `en_US.UTF-8`                                                                                   |
+| Language / formats | `modules/core/locale.nix`    | `en_IN.UTF-8` → e.g. `en_US.UTF-8`                                                                                   |
 | Keyboard layout    | `modules/desktop/plasma.nix` | `layout = "us";`                                                                                               |
 | Repo URL           | Steps 2 and 5 of this README, `modules/core/auto-upgrade.nix` | Use your fork's URL                                                    |
 
