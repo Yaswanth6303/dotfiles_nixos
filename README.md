@@ -38,7 +38,7 @@ languages, terminal and settings every time.
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, kubectl                      |
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, Brave, Bitwarden, Keyguard, Obsidian, OBS Studio, LocalSend, Junction, Kate |
+| Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Services    | SSH server, Docker, firewall                                                          |

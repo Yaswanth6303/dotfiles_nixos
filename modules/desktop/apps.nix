@@ -6,6 +6,9 @@
     bitwarden-desktop
     keyguard # alternative Bitwarden client
 
+    # Email
+    thunderbird
+
     # Chat
     discord
     telegram-desktop
@@ -14,9 +17,13 @@
     # Notes, media, sharing
     obsidian
     obs-studio
+    vlc
     localsend
     junction # pick which app opens a link or file
   ];
+
+  # KDE Connect: phone <-> PC (files, clipboard, notifications). Opens ports 1714-1764 itself.
+  programs.kdeconnect.enable = true;
 
   # LocalSend finds and talks to other devices on port 53317.
   networking.firewall = {
