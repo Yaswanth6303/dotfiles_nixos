@@ -1,3 +1,4 @@
+# Tailscale VPN and Tailscale SSH.
 {...}: {
   # Private network between your devices. Log in once with `sudo tailscale up`.
   services.tailscale = {

@@ -1,3 +1,4 @@
+# SSH: the server (Tailscale only, keys only) and the client (agent, GitHub key).
 {...}: {
   # Logging in from your tailnet devices goes through Tailscale SSH (tailscale.nix), no keys needed.
   # OpenSSH stays on for its host key (sops-nix decrypts secrets with it) and as a fallback:

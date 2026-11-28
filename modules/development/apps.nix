@@ -1,5 +1,5 @@
 # Claude Code and herdr come from their official curl installers (see README step 5),
-# install into ~/.local/bin and update themselves; nix-ld (neovim.nix) lets them run.
+# install into ~/.local/bin and update themselves; nix-ld (nix-ld.nix) lets them run.
 {pkgs, ...}: {
   # Put ~/.local/bin on PATH, where the curl installers put `claude` and `herdr`.
   environment.localBinInPath = true;

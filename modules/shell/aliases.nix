@@ -1,10 +1,11 @@
+# Shell shortcuts: rebuild/update, git, dev, eza (same as macOS).
 { ... }:
 
 {
   environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/nix";
     build = "sudo nixos-rebuild build --flake ~/nix";
-    update = "cd ~/nix && nix flake update";
+    update = "cd ~/nix && nix flake update && scripts/update-craft-apps.sh";
     nconf = "nvim ~/nix/hosts/nixos/default.nix";
     nflake = "nvim ~/nix/flake.nix";
     # Git (same as macOS)

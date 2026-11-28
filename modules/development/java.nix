@@ -1,6 +1,6 @@
 # Java comes from SDKMAN (installed per user, see README), not from nixpkgs, same as macOS.
 {pkgs, ...}: {
-  # SDKMAN's installer and `sdk` command need these; its JDKs run thanks to programs.nix-ld (neovim.nix).
+  # SDKMAN's installer and `sdk` command need these; its JDKs run thanks to programs.nix-ld (nix-ld.nix).
   environment.systemPackages = with pkgs; [zip unzip curl];
 
   # Load SDKMAN in every interactive shell once it's installed (same as ~/.zshrc on macOS).

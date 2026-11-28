@@ -1,3 +1,4 @@
+# WezTerm terminal, reading config/wezterm/wezterm.lua.
 {pkgs, ...}: {
   environment.systemPackages = [pkgs.wezterm];
 

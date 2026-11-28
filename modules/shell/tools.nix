@@ -1,3 +1,4 @@
+# direnv and zoxide (they need shell hooks).
 { ... }:
 
 {

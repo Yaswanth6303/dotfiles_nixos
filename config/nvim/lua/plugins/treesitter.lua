@@ -1,7 +1,7 @@
 -- Treesitter on nvim-treesitter's `main` branch (the rewrite pinned in lazy-lock.json).
 -- On `main` there is no `ensure_installed`/`highlight = { enable }`: parsers are installed with
 -- require("nvim-treesitter").install(), and highlighting/indent are switched on per FileType.
--- Installing parsers needs the `tree-sitter` CLI (modules/shell/neovim.nix) and a C compiler.
+-- Installing parsers needs the `tree-sitter` CLI (nix/modules/shell/neovim.nix) and a C compiler.
 -- Docs: github.com/nvim-treesitter/nvim-treesitter/tree/main
 
 local cfg = require "configs.treesitter"

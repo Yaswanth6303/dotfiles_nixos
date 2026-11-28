@@ -1,3 +1,4 @@
+# Bootloader: systemd-boot (UEFI).
 { ... }:
 
 {

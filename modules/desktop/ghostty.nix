@@ -1,3 +1,4 @@
+# Ghostty terminal, with config/ghostty/config linked into ~/.config.
 {
   pkgs,
   username,

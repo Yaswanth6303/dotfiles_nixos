@@ -1,52 +1,18 @@
-# Host: nixos — machine-specific settings only.
+# Host: nixos. Machine-specific settings only; everything shared lives in modules/.
 # CPU architecture, disks and drivers come from hardware-configuration.nix (regenerated on each PC).
-{ ... }:
-
-{
+{...}: {
   imports = [
     ./hardware-configuration.nix
 
-    ../../modules/core/boot.nix
-    ../../modules/core/nix.nix
-    ../../modules/core/locale.nix
-    ../../modules/core/networking.nix
-    ../../modules/core/packages.nix
-    ../../modules/core/memory.nix
-    ../../modules/core/secrets.nix
-    ../../modules/core/nix-index.nix
-    ../../modules/core/auto-upgrade.nix
-
-    ../../modules/desktop/plasma.nix
-    ../../modules/desktop/fonts.nix
-    ../../modules/desktop/wezterm.nix
-    ../../modules/desktop/ghostty.nix
-    ../../modules/desktop/apps.nix
-    ../../modules/desktop/craft-apps.nix
-
-    ../../modules/hardware/audio.nix
-    ../../modules/hardware/firmware.nix
-    ../../modules/hardware/bluetooth.nix
+    # Each folder's default.nix lists its files.
+    ../../modules/core
+    ../../modules/desktop
+    ../../modules/hardware
     # ../../modules/hardware/nvidia.nix # uncomment on a PC with an NVIDIA graphics card
-
-    ../../modules/services/openssh.nix
-    ../../modules/services/printing.nix
-    ../../modules/services/tailscale.nix
-
-    ../../modules/shell/aliases.nix
-    ../../modules/shell/zsh.nix
-    ../../modules/shell/bat.nix
-    ../../modules/shell/neovim.nix
-    ../../modules/shell/tmux.nix
-    ../../modules/shell/starship.nix
-    ../../modules/shell/tools.nix
-    ../../modules/shell/yazi.nix
-
-    ../../modules/development/languages.nix
-    ../../modules/development/apps.nix
-    ../../modules/development/java.nix
-    ../../modules/development/node.nix
-
-    ../../modules/virtualisation/docker.nix
+    ../../modules/services
+    ../../modules/shell
+    ../../modules/development
+    ../../modules/virtualisation
 
     ../../users
   ];

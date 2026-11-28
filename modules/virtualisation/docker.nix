@@ -1,3 +1,4 @@
+# Docker (your user is in the docker group, see users/).
 {...}: {
   virtualisation.docker = {
     enable = true;

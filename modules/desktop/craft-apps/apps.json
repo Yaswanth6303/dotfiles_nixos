@@ -1,0 +1,12 @@
+{
+  "pdfcraft": {
+    "version": "0.22.0",
+    "hash": "sha256-qJk/nuluh6zOz5CvQib/YKhLnheHrp/Y+kj/4Tlrw14=",
+    "description": "PDF reader and editor"
+  },
+  "wordcraft": {
+    "version": "0.19.1",
+    "hash": "sha256-7I2MwrkgSsA9E4DOyRDe/fLohQ2T6bh9YYTq/vYZaLQ=",
+    "description": "Word processor"
+  }
+}

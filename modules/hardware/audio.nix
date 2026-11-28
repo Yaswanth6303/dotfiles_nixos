@@ -1,3 +1,4 @@
+# Sound: PipeWire (with PulseAudio and ALSA compatibility).
 { ... }:
 
 {

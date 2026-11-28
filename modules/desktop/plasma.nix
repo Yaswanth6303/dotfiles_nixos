@@ -1,3 +1,4 @@
+# KDE Plasma 6 desktop with the SDDM login screen.
 { ... }:
 
 {

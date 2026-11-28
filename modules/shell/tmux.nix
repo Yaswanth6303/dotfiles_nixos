@@ -1,3 +1,4 @@
+# tmux, with ~/.config/tmux/tmux.conf linked live to config/tmux in this repo.
 {
   pkgs,
   username,

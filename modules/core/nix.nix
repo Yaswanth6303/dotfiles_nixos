@@ -1,3 +1,4 @@
+# Nix itself: flakes, store optimisation, weekly cleanup, unfree packages.
 { ... }:
 
 {

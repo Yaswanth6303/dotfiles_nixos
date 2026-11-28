@@ -1,3 +1,4 @@
+# Your user account (login name comes from `username` in flake.nix).
 {
   pkgs,
   username,

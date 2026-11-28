@@ -1,5 +1,7 @@
 # Everyday desktop apps (x86_64: Discord has no ARM build).
 {pkgs, ...}: {
+  programs.firefox.enable = true;
+
   environment.systemPackages = with pkgs; [
     # Browser and passwords
     brave

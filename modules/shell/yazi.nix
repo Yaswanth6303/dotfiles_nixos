@@ -1,3 +1,4 @@
+# Yazi file manager and the `y` shell function.
 {pkgs, ...}: {
   # nixpkgs' yazi bundles its preview helpers (ffmpeg, poppler, 7zip, imagemagick, ...).
   environment.systemPackages = [pkgs.yazi];

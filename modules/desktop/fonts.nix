@@ -1,3 +1,4 @@
+# Fonts: JetBrains Mono and its Nerd Font (prompt icons).
 { pkgs, ... }:
 
 {

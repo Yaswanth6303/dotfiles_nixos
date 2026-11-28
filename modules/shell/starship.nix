@@ -1,3 +1,4 @@
+# Starship prompt, from config/starship/starship.toml.
 {...}: {
   # Prompt config lives in the repo so pure flake evaluation can read it.
   programs.starship = {

@@ -1,3 +1,4 @@
+# Compilers, runtimes and build tools. LSPs/formatters come from Mason in Neovim.
 { pkgs, ... }:
 
 {

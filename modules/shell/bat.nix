@@ -1,3 +1,4 @@
+# bat (better cat) with the Tokyo Night theme from config/bat.
 {pkgs, ...}: let
   # bat needs custom themes compiled into its cache; build that cache once, in Nix.
   batCache = pkgs.runCommand "bat-cache" {nativeBuildInputs = [pkgs.bat];} ''

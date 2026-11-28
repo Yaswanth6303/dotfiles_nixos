@@ -1,3 +1,4 @@
+# Neovim, with ~/.config/nvim linked live to config/nvim in this repo.
 {
   pkgs,
   username,
@@ -11,8 +12,7 @@ in {
   ];
   environment.variables.EDITOR = "nvim";
 
-  # Mason downloads prebuilt LSPs/formatters made for normal Linux distros; nix-ld lets them run on NixOS.
-  programs.nix-ld.enable = true;
+  # Mason's prebuilt LSPs/formatters run thanks to programs.nix-ld (development/nix-ld.nix).
 
   # ~/.config/nvim -> repo copy (not the Nix store): lazy.nvim writes lazy-lock.json there,
   # and edits apply without a rebuild. `L` never replaces an existing ~/.config/nvim.

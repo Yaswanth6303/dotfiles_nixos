@@ -1,5 +1,5 @@
 # Node.js comes from nvm (installed per user, see README), not from nixpkgs, same as macOS.
-# nvm's downloaded Node binaries run thanks to programs.nix-ld (neovim.nix).
+# nvm's downloaded Node binaries run thanks to programs.nix-ld (nix-ld.nix).
 {...}: {
   # Load nvm in every interactive shell once it's installed (same as ~/.zshrc on macOS).
   environment.interactiveShellInit = ''

@@ -2,27 +2,16 @@
 # github.com/storytold. Not in nixpkgs, so each is installed from its official prebuilt Linux
 # release on GitHub, pinned with a checksum. No ArtCraft, launcher or account needed.
 #
-# Add an app: add a line to `apps` below with `hash = lib.fakeHash;`, run `build`, and copy the
-# real hash from the "hash mismatch ... got: sha256-..." error into it.
-# Update an app: change its `version`, set `hash = lib.fakeHash;`, and do the same.
-# Releases: https://github.com/storytold/<name>/releases
+# Versions and checksums live in apps.json (next to this file). scripts/update-craft-apps.sh bumps them to
+# the latest releases; it runs in the weekly "Update flake.lock" pull request and in `update`.
+# Add an app: add an entry to apps.json with any old version (e.g. "0.0.0") and an empty
+# hash, then run scripts/update-craft-apps.sh. Releases: https://github.com/storytold/<name>/releases
 {
   lib,
   pkgs,
   ...
 }: let
-  apps = {
-    pdfcraft = {
-      version = "0.22.0";
-      hash = "sha256-qJk/nuluh6zOz5CvQib/YKhLnheHrp/Y+kj/4Tlrw14=";
-      description = "PDF reader and editor";
-    };
-    wordcraft = {
-      version = "0.19.1";
-      hash = "sha256-7I2MwrkgSsA9E4DOyRDe/fLohQ2T6bh9YYTq/vYZaLQ=";
-      description = "Word processor";
-    };
-  };
+  apps = lib.importJSON ./apps.json;
 
   # Every Craft App ships the same tarball layout (bin/ + share/) and opens its window the
   # same way, so one recipe builds them all.
