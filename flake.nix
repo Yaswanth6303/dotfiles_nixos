@@ -15,6 +15,13 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Luciole file manager (modules/desktop/luciole.nix). No releases yet: pinned to a commit in
+    # flake.lock and moved forward by the weekly update pull request.
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {nixpkgs, ...} @ inputs: let
