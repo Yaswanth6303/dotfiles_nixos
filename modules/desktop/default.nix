@@ -8,5 +8,6 @@
     ./apps.nix
     ./craft-apps
     ./luciole.nix
+    ./dropbox.nix
   ];
 }
