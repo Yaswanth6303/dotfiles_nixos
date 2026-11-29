@@ -18,6 +18,9 @@
     # need a JetBrains subscription or trial. JDKs: point it at ~/.sdkman/candidates/java.
     jetbrains.idea
 
+    # SSH
+    termius # SSH client with saved hosts, snippets and cloud sync (account optional)
+
     # API and databases
     bruno
     beekeeper-studio

@@ -40,7 +40,7 @@ languages, terminal and settings every time.
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
 | Apps        | Firefox, Brave, Tor Browser, Thunderbird, Bitwarden, Keyguard, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
-| Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
+| Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Termius (SSH), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
 | Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, firewall                                                          |
 | Safety net  | GitHub Actions checks the whole config on every push                                  |
