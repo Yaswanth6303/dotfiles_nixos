@@ -5,6 +5,7 @@
   environment.systemPackages = with pkgs; [
     # Browser and passwords
     brave
+    tor-browser # private browsing over the Tor network (official Tor Project build)
     bitwarden-desktop
     keyguard # alternative Bitwarden client
 

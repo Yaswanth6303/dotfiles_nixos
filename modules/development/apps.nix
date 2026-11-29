@@ -14,6 +14,9 @@
     sublime4
     # Eclipse for Enterprise Java. Spring Tools: Help -> Eclipse Marketplace -> "Spring Tools".
     eclipses.eclipse-jee
+    # IntelliJ IDEA: free core (Java, Kotlin, Maven, Gradle); Ultimate features (Spring, DB, web)
+    # need a JetBrains subscription or trial. JDKs: point it at ~/.sdkman/candidates/java.
+    jetbrains.idea
 
     # API and databases
     bruno
