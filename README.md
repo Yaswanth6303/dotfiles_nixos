@@ -38,7 +38,7 @@ languages, terminal and settings every time.
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, glow (Markdown in the terminal)                      |
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, Ghostwriter (Markdown), VLC, OBS Studio, LocalSend, KDE Connect, Junction, Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
+| Apps        | Firefox, Brave, Thunderbird, Bitwarden, Keyguard, Obsidian, Ghostwriter (Markdown), VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
@@ -622,6 +622,7 @@ To keep several PCs in one repo instead of replacing the hardware file:
 | `java` / `mvn` / `gradle`: command not found | SDKMAN or the JDK isn't installed yet, or the terminal is older than the install. Do step 5.6, then open a new terminal. |
 | `node` / `npm`: command not found | nvm or Node.js isn't installed yet, or the terminal is older than the install. Do step 5.7, then open a new terminal. |
 | `java` fails with "No such file or directory" | The downloaded JDK can't find its system libraries. Check `programs.nix-ld.enable = true;` is in `modules/development/nix-ld.nix` and you have rebuilt since. |
+| A Mason tool (e.g. marksman) or other downloaded program crashes with `Couldn't find a valid ICU package` or `cannot open shared object file` | It needs a library NixOS doesn't provide by default. Add it to `programs.nix-ld.libraries` in `modules/development/nix-ld.nix` (ICU is already there), `rebuild`, then open a new terminal / restart Neovim. |
 | `readlink ~/.config/nvim` prints nothing | `~/.config/nvim` is a normal folder, not the link. `mv ~/.config/nvim ~/.config/nvim.bak`, then `rebuild`. |
 | Prompt shows boxes instead of icons                          | Set the terminal font to **JetBrainsMono Nerd Font** (step 5).                                                                                                                                                                       |
 | `permission denied` when running `docker`                    | Log out and back in once, so your user's Docker access takes effect.                                                                                                                                                                 |
