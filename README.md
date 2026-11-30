@@ -597,7 +597,7 @@ Your Plasma setup is declared in `modules/home/plasma.nix` and applied on every 
 - Breeze Dark global theme, colours, icons and cursor
 - Wallpaper on desktop and lock screen (`assets/wallpapers/lighthouse.jpg`)
 - The bottom floating panel with its widgets and pinned apps
-- Night Light (constant), touchpad natural scrolling, KRunner on `Meta+Space`
+- Night Light off by default (constant mode when turned on), touchpad natural scrolling, KRunner on `Meta+Space`
 - Konsole: JetBrainsMono Nerd Font, size 16
 - VS Code (`modules/home/vscode.nix`): theme, icons, editor and terminal fonts, format on save,
   and its extensions (installed from the Marketplace if missing). Settings are merged into

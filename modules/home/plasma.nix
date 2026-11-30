@@ -47,9 +47,10 @@ in {
       }
     ];
 
-    # Night Light: warm screen all the time
+    # Night Light (warm screen): off by default; turn it on from the tray when you want it.
+    # When on, it stays warm all the time ("constant") instead of following sunset.
     kwin.nightLight = {
-      enable = true;
+      enable = false;
       mode = "constant";
     };
 
