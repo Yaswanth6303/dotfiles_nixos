@@ -2,10 +2,10 @@
 # github.com/storytold. Not in nixpkgs, so each is installed from its official prebuilt Linux
 # release on GitHub, pinned with a checksum. No ArtCraft, launcher or account needed.
 #
-# Versions and checksums live in apps.json (next to this file). scripts/update-craft-apps.sh bumps them to
+# Versions and checksums live in apps.json (next to this file). scripts/update-apps.sh bumps them to
 # the latest releases; it runs in the weekly "Update flake.lock" pull request and in `update`.
 # Add an app: add an entry to apps.json with any old version (e.g. "0.0.0") and an empty
-# hash, then run scripts/update-craft-apps.sh. Releases: https://github.com/storytold/<name>/releases
+# hash, then run scripts/update-apps.sh. Releases: https://github.com/storytold/<name>/releases
 {
   lib,
   pkgs,

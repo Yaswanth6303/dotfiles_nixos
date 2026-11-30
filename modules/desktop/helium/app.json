@@ -1,0 +1,8 @@
+{
+  "helium": {
+    "version": "0.22.5.1",
+    "hash": "sha256-l1vGVHSlvx1BDDa50OkUEjy+ZgkwQ8Ho213IaNNiOVU=",
+    "repo": "imputnet/helium-linux",
+    "asset": "helium-{version}-x86_64.AppImage"
+  }
+}

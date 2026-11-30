@@ -1,5 +1,5 @@
-# Every Sunday: update flake.lock (nixpkgs and the other inputs) and the Craft Apps
-# (modules/desktop/craft-apps/apps.json), check that the whole config still evaluates, and open a
+# Every Sunday: update flake.lock (nixpkgs and the other inputs) and the apps pinned from GitHub
+# releases (Craft Apps, Helium: scripts/update-apps.sh), check that the whole config still evaluates, and open a
 # pull request. Merging it rolls the updates out:
 # PCs pick it up on their next weekly auto-upgrade (modules/core/auto-upgrade.nix).
 name: Update flake.lock
@@ -27,8 +27,8 @@ jobs:
       - name: Update inputs
         run: nix flake update
 
-      - name: Update Craft Apps
-        run: scripts/update-craft-apps.sh
+      - name: Update pinned apps (Craft Apps, Helium)
+        run: scripts/update-apps.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -42,8 +42,8 @@ jobs:
         with:
           branch: update-flake-lock
           delete-branch: true
-          commit-message: "Weekly update: flake.lock and Craft Apps"
-          title: "Weekly update: flake.lock and Craft Apps"
+          commit-message: "Weekly update: flake.lock and pinned apps"
+          title: "Weekly update: flake.lock and pinned apps"
           body: |
-            Weekly `nix flake update` and Craft Apps update (`scripts/update-craft-apps.sh`). The whole config evaluated successfully with the new versions.
+            Weekly `nix flake update` and pinned apps update (`scripts/update-apps.sh`: Craft Apps, Helium). The whole config evaluated successfully with the new versions.
             Merge to roll it out; each PC installs it on its next weekly auto-upgrade (or run `git pull` and `rebuild` now).

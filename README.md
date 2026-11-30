@@ -38,9 +38,9 @@ languages, terminal and settings every time.
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, glow (Markdown in the terminal)                      |
 | Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, Brave, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
+| Apps        | Firefox, Brave, Helium, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
-| Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Termius (SSH), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
+| Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Android Studio (emulator for React Native / Flutter), Flutter + Dart, Termius (SSH), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
 | Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, firewall                                                          |
 | Safety net  | GitHub Actions checks the whole config on every push                                  |
@@ -376,7 +376,7 @@ After the first setup, use these shortcuts in any terminal:
 | --------- | ---------------------------------------------------------------------------- |
 | `build`   | Checks that your changes build, without applying them                        |
 | `rebuild` | Applies your changes                                                         |
-| `update`  | Updates all packages and Craft Apps to the latest versions (then run `build` and `rebuild`) |
+| `update`  | Updates all packages and pinned apps to the latest versions (then run `build` and `rebuild`) |
 | `nconf`   | Opens the host config in Neovim                                              |
 | `nflake`  | Opens `flake.nix` in Neovim                                                  |
 | `lg`      | Opens lazygit                                                                |
@@ -450,9 +450,9 @@ Versions older than 14 days are deleted automatically every week.
 
 Updates run by themselves, with a check before anything reaches your PC:
 
-1. **Every Sunday**, GitHub updates `flake.lock` (new package versions) and the Craft Apps, checks that the
+1. **Every Sunday**, GitHub updates `flake.lock` (new package versions) and the pinned apps (Craft Apps, Helium), checks that the
    whole config still works with them, and opens a pull request
-   *"Weekly update: flake.lock and Craft Apps"*.
+   *"Weekly update: flake.lock and pinned apps"*.
 2. **You merge it** on GitHub when you're happy (or close it to skip that week).
 3. **Within a week**, each PC downloads the new config from GitHub and installs it.
    It takes effect at the **next reboot**, so nothing changes under you mid-session.
@@ -525,13 +525,13 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   ├── core/                     boot, Nix, locale, network, CLI basics, zram, secrets, upgrades
 │   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty, desktop apps
 │   │   └── craft-apps/           Pdf/Word/Grid/DeckCraft (default.nix = recipe, apps.json = versions)
-│   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), Kubernetes, Ansible, nix-ld
+│   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), Kubernetes, Ansible, Android, nix-ld
 │   ├── hardware/                 audio, firmware, Bluetooth; nvidia.nix is opt-in
 │   ├── services/                 SSH, printing, Tailscale
 │   ├── shell/                    zsh, aliases, Starship, Neovim, tmux, bat, Yazi, direnv/zoxide
 │   └── virtualisation/           Docker, lazydocker
 ├── users/default.nix             your user account
-├── scripts/update-craft-apps.sh  bumps Craft Apps to their latest releases
+├── scripts/update-apps.sh       bumps pinned apps (Craft Apps, Helium) to their latest releases
 ├── secrets/secrets.yaml          encrypted secrets (see Secrets); .sops.yaml says who can decrypt
 ├── docs/secrets.typ (+ .pdf)     how the secrets work, with examples
 └── config/                       app config files, used as-is
@@ -569,7 +569,7 @@ command-line tool too (`pdfcraft-cli`, `wordcraft-cli`, `gridcraft-cli`, `deckcr
 After a rebuild, run `kbuildsycoca6` (or log out and back in) for new apps to appear in the menu.
 
 **Updates are automatic, through the weekly pull request.** Versions and checksums live in
-`modules/desktop/craft-apps/apps.json`. `scripts/update-craft-apps.sh` checks each app's latest
+`modules/desktop/craft-apps/apps.json`. `scripts/update-apps.sh` checks each app's latest
 GitHub release and bumps its version and checksum. It runs in the Sunday
 "Weekly update" pull request (see [Updates](#updates)) and in the `update` shortcut, so new
 versions arrive with the nixpkgs updates: merge the PR, or `update` + `rebuild` locally.
@@ -582,8 +582,20 @@ versions arrive with the nixpkgs updates: merge the PR, or `update` + `rebuild` 
 ```
 
 ```bash
-cd ~/nix && scripts/update-craft-apps.sh && git add -A && build && rebuild
+cd ~/nix && scripts/update-apps.sh && git add -A && build && rebuild
 ```
+
+### Helium browser
+
+[Helium](https://helium.computer) (private, Chromium-based) isn't in nixpkgs.
+`modules/desktop/helium/` wraps its official AppImage from
+[imputnet/helium-linux](https://github.com/imputnet/helium-linux/releases), pinned with a
+checksum in `app.json` (no third-party flake: a browser sees your passwords and sessions).
+It updates like the Craft Apps: `scripts/update-apps.sh` bumps `app.json` in the weekly update
+pull request and in `update`. Merge those PRs promptly: Chromium gets security fixes often.
+
+To pin another app from GitHub releases the same way, add an entry with `repo` and `asset`
+(see the comment at the top of `scripts/update-apps.sh`) and list its JSON file there.
 
 ### Adding another PC
 

@@ -9,5 +9,6 @@
     ./craft-apps
     ./luciole.nix
     ./dropbox.nix
+    ./helium
   ];
 }
