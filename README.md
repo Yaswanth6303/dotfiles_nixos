@@ -38,7 +38,7 @@ languages, terminal and settings every time.
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, glow (Markdown in the terminal)                      |
 | Languages   | gcc, make, just, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, Brave, Helium, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
+| Apps        | Firefox, Brave, Helium, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), KWeather, Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Android Studio (emulator for React Native / Flutter), Flutter + Dart, Termius (SSH), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
@@ -598,6 +598,11 @@ Your Plasma setup is declared in `modules/home/plasma.nix` and applied on every 
 - Wallpaper on desktop and lock screen (`assets/wallpapers/lighthouse.jpg`)
 - The bottom floating panel with its widgets and pinned apps
 - Night Light (constant), touchpad natural scrolling, KRunner on `Meta+Space`
+- Konsole: JetBrainsMono Nerd Font, size 16
+- VS Code (`modules/home/vscode.nix`): theme, icons, editor and terminal fonts, format on save,
+  and its extensions (installed from the Marketplace if missing). Settings are merged into
+  `settings.json`, so VS Code can still save your own changes; to keep a new setting or
+  extension on new PCs, add it to that file
 
 Only what's listed in that file is managed; other changes you make in System Settings stay.
 To make a new change permanent, add it to `plasma.nix`. `nix run github:nix-community/plasma-manager#rc2nix`

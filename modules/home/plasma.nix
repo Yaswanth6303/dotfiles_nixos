@@ -66,4 +66,14 @@ in {
     # KRunner (search): Meta+Space, plus the Search key
     shortcuts."services/org.kde.krunner.desktop"._launch = ["Search" "Meta+Space"];
   };
+
+  # Konsole: JetBrains Mono (Nerd Font variant, so the Starship prompt's icons show), size 16
+  programs.konsole = {
+    enable = true;
+    defaultProfile = "Main";
+    profiles.Main.font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 16;
+    };
+  };
 }

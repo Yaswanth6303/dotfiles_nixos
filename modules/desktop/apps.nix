@@ -25,6 +25,7 @@
     localsend
     junction # pick which app opens a link or file
     kdePackages.isoimagewriter # write ISO/IMG files to USB sticks (like balenaEtcher)
+    kdePackages.kweather # KDE weather forecast app
   ];
 
   # KDE Connect: phone <-> PC (files, clipboard, notifications). Opens ports 1714-1764 itself.

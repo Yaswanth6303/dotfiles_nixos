@@ -17,7 +17,7 @@
     sharedModules = [inputs.plasma-manager.homeModules.plasma-manager];
 
     users.${username} = {
-      imports = [./plasma.nix];
+      imports = [./plasma.nix ./vscode.nix];
 
       home.username = username;
       home.homeDirectory = "/home/${username}";
