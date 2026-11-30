@@ -40,7 +40,7 @@ languages, terminal and settings every time.
 | Languages   | gcc, make, just, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
 | Apps        | Firefox, Brave, Helium, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), KWeather, Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
-| Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Android Studio (emulator for React Native / Flutter), Flutter + Dart, Termius (SSH), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
+| Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Android Studio (emulator for React Native / Flutter), Flutter + Dart, Termius (SSH), Obscura (headless browser for scraping / AI agents), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
 | Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, firewall                                                          |
 | Safety net  | GitHub Actions on every push: formatting (alejandra), unused code (deadnix), anti-patterns (statix, `statix.toml`), and the whole config evaluated |
@@ -251,7 +251,7 @@ reboot
 When you log in after the reboot, your desktop is set up automatically: Breeze Dark
 theme, wallpaper, the bottom panel, Konsole and VS Code fonts, VS Code extensions
 ([Plasma desktop settings](#plasma-desktop-settings-theme-panel-wallpaper)).
-Touchpad settings aren't part of the config: see Step 5.1.
+Touchpad settings and the battery percentage aren't part of the config: see Step 5.1.
 If the panel still looks like the default one, log out and back in once.
 
 ### Step 5: Finish up
@@ -266,6 +266,8 @@ After logging back in, open Konsole and do these once:
    - **Touchpad (natural scrolling):** _System Settings → Input & Output → Mouse & Touchpad →
      Touchpad_, tick **Invert scroll direction (Natural scrolling)**, then **Apply**.
      Tap-to-click and pointer speed are on the same page.
+   - **Battery percentage:** right-click the battery icon in the panel (bottom right) →
+     _Configure Power and Battery…_, tick **Show percentage**, then **Apply**.
 
    (All terminals already use JetBrains Mono with Nerd Font icons; nothing to set.)
 2. **Rust.** Install the compiler (rustup is installed, the toolchain is not;
@@ -476,7 +478,7 @@ Versions older than 14 days are deleted automatically every week.
 
 Updates run by themselves, with a check before anything reaches your PC:
 
-1. **Every Sunday**, GitHub updates `flake.lock` (new package versions) and the pinned apps (Craft Apps, Helium), checks that the
+1. **Every Sunday**, GitHub updates `flake.lock` (new package versions) and the pinned apps (Craft Apps, Helium, Obscura), checks that the
    whole config still works with them, and opens a pull request
    *"Weekly update: flake.lock and pinned apps"*.
 2. **You merge it** on GitHub when you're happy (or close it to skip that week).
@@ -553,6 +555,7 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty, desktop apps
 │   │   └── craft-apps/           Pdf/Word/Grid/DeckCraft (default.nix = recipe, apps.json = versions)
 │   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), Kubernetes, Ansible, Android, nix-ld
+│   │   └── obscura/              Obscura headless browser (default.nix = recipe, app.json = version)
 │   ├── hardware/                 audio, firmware, Bluetooth; nvidia.nix is opt-in
 │   ├── services/                 SSH, printing, Tailscale
 │   ├── shell/                    zsh, aliases, Starship, Neovim, tmux, bat, Yazi, direnv/zoxide
@@ -560,7 +563,7 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 ├── users/default.nix             your user account
 ├── modules/home/                 Home Manager: Plasma settings (plasma-settings.nix), VS Code (vscode.nix)
 ├── assets/wallpapers/            wallpaper used by modules/home/plasma-settings.nix
-├── scripts/update-apps.sh       bumps pinned apps (Craft Apps, Helium) to their latest releases
+├── scripts/update-apps.sh       bumps pinned apps (Craft Apps, Helium, Obscura) to their latest releases
 ├── secrets/secrets.yaml          encrypted secrets (see Secrets); .sops.yaml says who can decrypt
 ├── docs/secrets.typ (+ .pdf)     how the secrets work, with examples
 └── config/                       app config files, used as-is
@@ -644,6 +647,18 @@ next login.
 checksum in `app.json` (no third-party flake: a browser sees your passwords and sessions).
 It updates like the Craft Apps: `scripts/update-apps.sh` bumps `app.json` in the weekly update
 pull request and in `update`. Merge those PRs promptly: Chromium gets security fixes often.
+
+### Obscura (headless browser)
+
+[Obscura](https://obscura.sh) is a headless browser for web scraping and AI agents (no window).
+It isn't in nixpkgs 26.05, so `modules/development/obscura/` installs the official release from
+[h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura/releases) (standard build:
+rendering, no stealth), pinned in `app.json` and updated by `scripts/update-apps.sh` like Helium.
+
+```bash
+obscura fetch https://example.com --eval "document.title"   # quick test
+obscura serve                                               # CDP server on port 9222 for Puppeteer / Playwright
+```
 
 To pin another app from GitHub releases the same way, add an entry with `repo` and `asset`
 (see the comment at the top of `scripts/update-apps.sh`) and list its JSON file there.

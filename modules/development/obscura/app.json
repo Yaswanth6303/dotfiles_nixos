@@ -1,0 +1,8 @@
+{
+  "obscura": {
+    "version": "0.2.8",
+    "hash": "sha256-9lGn9Hiv+8OG0rGmS4WDiTt9gXYPsA3nsc51p/jCROw=",
+    "repo": "h4ckf0r0day/obscura",
+    "asset": "obscura-x86_64-linux.tar.gz"
+  }
+}

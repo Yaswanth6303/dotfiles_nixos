@@ -17,6 +17,7 @@ files=("$@")
 [[ ${#files[@]} -eq 0 ]] && files=(
   "$root/modules/desktop/craft-apps/apps.json"
   "$root/modules/desktop/helium/app.json"
+  "$root/modules/development/obscura/app.json"
 )
 
 auth=()
