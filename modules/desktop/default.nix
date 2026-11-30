@@ -7,7 +7,6 @@
     ./ghostty.nix
     ./apps.nix
     ./craft-apps
-    ./luciole.nix
     ./dropbox.nix
     ./helium
   ];

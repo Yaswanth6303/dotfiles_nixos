@@ -28,12 +28,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-
-    # Luciole file manager (modules/desktop/luciole.nix). No releases yet: pinned to a commit in
-    # flake.lock and moved forward by the weekly update pull request. It keeps its own nixpkgs
-    # (unstable, what upstream tests with): it needs newer libraries than 26.05 has
-    # (e.g. wayland-protocols >= 1.49), so no `follows` here.
-    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs = {nixpkgs, ...} @ inputs: let

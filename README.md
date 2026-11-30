@@ -43,7 +43,7 @@ languages, terminal and settings every time.
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Android Studio (emulator for React Native / Flutter), Flutter + Dart, Termius (SSH), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
 | Services    | Tailscale SSH (tailnet devices log in without keys), Tailscale, firewall                                                          |
-| Safety net  | GitHub Actions checks the whole config on every push                                  |
+| Safety net  | GitHub Actions on every push: formatting (alejandra), unused code (deadnix), anti-patterns (statix, `statix.toml`), and the whole config evaluated |
 | Maintenance | Weekly auto-upgrade, weekly update pull request, old versions cleaned up (14 days kept), zram swap, max 10 boot entries |
 | Extras      | Encrypted secrets (sops-nix), `nix-locate` package search                             |
 
@@ -167,6 +167,11 @@ the system needs them to unlock the disk at boot:
 > If you skip this on an encrypted install, the PC stops at boot saying it can't
 > find the disk. See [Troubleshooting](#troubleshooting) for how to recover.
 
+**Check C: the screen.** `hosts/nixos/display.nix` makes text sharp on the old laptop's
+RGB screen. Most laptop screens are RGB too, so normally keep it. If text on this PC shows
+faint coloured edges (some OLED or rotated screens), delete that file and its line in
+`hosts/nixos/default.nix`.
+
 ### Step 3b: Let this PC unlock the secrets
 
 Your GitHub SSH key is stored in the repo **encrypted** (see [Secrets](#secrets)).
@@ -226,8 +231,8 @@ First, test that everything builds. This changes nothing on the system:
 sudo nixos-rebuild build --flake ~/nix#nixos --option experimental-features "nix-command flakes"
 ```
 
-It asks for your password and then downloads a lot (several GB). When it ends
-without a red `error:` line, apply it:
+It asks for your password and then downloads a lot (several GB), so it can take a while.
+When it ends without a red `error:` line, apply it:
 
 ```bash
 sudo nixos-rebuild switch --flake ~/nix#nixos --option experimental-features "nix-command flakes"
@@ -243,13 +248,22 @@ exit
 reboot
 ```
 
+When you log in after the reboot, your desktop is set up automatically: Breeze Dark
+theme, wallpaper, the bottom panel, Konsole and VS Code fonts, VS Code extensions,
+touchpad natural scrolling ([Plasma desktop settings](#plasma-desktop-settings-theme-panel-wallpaper)).
+If the panel still looks like the default one, log out and back in once.
+
 ### Step 5: Finish up
 
 After logging back in, open Konsole and do these once:
 
-1. **Terminal font.** In Konsole: _Settings → Edit Current Profile → Appearance →
-   Font_, choose **JetBrainsMono Nerd Font**. Without it the prompt shows boxes
-   instead of icons. WezTerm and Ghostty already use the right font.
+1. **Sign in to apps.** These need your accounts, so they can't be automatic:
+   - **Dropbox** starts by itself and opens a browser window to link your account
+     (if it doesn't: `systemctl --user start dropbox`). `~/Dropbox` then syncs.
+   - **IntelliJ IDEA**, **Termius**, **Bitwarden**, **Obsidian**, chat apps: sign in when
+     you first open them.
+
+   (All terminals already use JetBrains Mono with Nerd Font icons; nothing to set.)
 2. **Rust.** Install the compiler (rustup is installed, the toolchain is not;
    rust-analyzer comes from Mason in Neovim):
    ```bash
@@ -332,6 +346,14 @@ After logging back in, open Konsole and do these once:
 11. **Neovim plugins.** Run `nvim` once. It installs all plugins, language servers
    and formatters by itself (first start takes a few minutes; wait until the
    Lazy and Mason windows finish, then restart `nvim`).
+12. **Mobile development (only if you need it).** Android Studio, Flutter and the
+   tools are installed; the Android SDK and the emulator are downloaded once:
+   1. Open **Android Studio** → **Standard** setup (installs the SDK into `~/Android/Sdk`).
+   2. **Device Manager → Create device** → a Pixel → an **x86_64** system image → Finish.
+   3. JDK 17 for React Native's Android builds (Flutter uses Android Studio's own JDK):
+      `sdk install java 17.0.x-tem` (exact version from `sdk list java | grep 17`), then in
+      each React Native project `sdk env init` and set `java=` to that version in `.sdkmanrc`.
+   4. Flutter: `flutter doctor --android-licenses` (answer `y`), then `flutter doctor`.
 
 ### Check that everything works
 
@@ -520,6 +542,7 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 ├── .github/workflows/            config check on every push; weekly update pull request
 ├── hosts/nixos/
 │   ├── default.nix               this PC: which module folders, hostname, stateVersion
+│   ├── display.nix               this PC's screen: RGB subpixel text
 │   └── hardware-configuration.nix  this PC's disks (replaced on every new PC)
 ├── modules/
 │   ├── core/                     boot, Nix, locale, network, CLI basics, zram, secrets, upgrades
@@ -531,8 +554,8 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   ├── shell/                    zsh, aliases, Starship, Neovim, tmux, bat, Yazi, direnv/zoxide
 │   └── virtualisation/           Docker, lazydocker
 ├── users/default.nix             your user account
-├── modules/home/                 Home Manager: Plasma settings (plasma.nix)
-├── assets/wallpapers/            wallpaper used by plasma.nix
+├── modules/home/                 Home Manager: Plasma settings (plasma-settings.nix), VS Code (vscode.nix)
+├── assets/wallpapers/            wallpaper used by modules/home/plasma-settings.nix
 ├── scripts/update-apps.sh       bumps pinned apps (Craft Apps, Helium) to their latest releases
 ├── secrets/secrets.yaml          encrypted secrets (see Secrets); .sops.yaml says who can decrypt
 ├── docs/secrets.typ (+ .pdf)     how the secrets work, with examples
@@ -589,7 +612,7 @@ cd ~/nix && scripts/update-apps.sh && git add -A && build && rebuild
 
 ### Plasma desktop settings (theme, panel, wallpaper)
 
-Your Plasma setup is declared in `modules/home/plasma.nix` and applied on every rebuild by
+Your Plasma setup is declared in `modules/home/plasma-settings.nix` and applied on every rebuild by
 [plasma-manager](https://github.com/nix-community/plasma-manager) on top of
 [Home Manager](https://github.com/nix-community/home-manager), which runs as part of NixOS
 (`modules/home/default.nix`), so there's nothing extra to install or run. A new PC gets:
@@ -597,7 +620,7 @@ Your Plasma setup is declared in `modules/home/plasma.nix` and applied on every 
 - Breeze Dark global theme, colours, icons and cursor
 - Wallpaper on desktop and lock screen (`assets/wallpapers/lighthouse.jpg`)
 - The bottom floating panel with its widgets and pinned apps
-- Night Light off by default (constant mode when turned on), touchpad natural scrolling, KRunner on `Meta+Space`
+- Night Light off by default (constant mode when turned on), natural scrolling on any laptop's touchpad (`modules/home/touchpad.nix`), KRunner on `Meta+Space`
 - Konsole: JetBrainsMono Nerd Font, size 16
 - VS Code (`modules/home/vscode.nix`): theme, icons, editor and terminal fonts, format on save,
   and its extensions (installed from the Marketplace if missing). Settings are merged into
@@ -605,7 +628,7 @@ Your Plasma setup is declared in `modules/home/plasma.nix` and applied on every 
   extension on new PCs, add it to that file
 
 Only what's listed in that file is managed; other changes you make in System Settings stay.
-To make a new change permanent, add it to `plasma.nix`. `nix run github:nix-community/plasma-manager#rc2nix`
+To make a new change permanent, add it to `plasma-settings.nix`. `nix run github:nix-community/plasma-manager#rc2nix`
 prints every Plasma setting currently set, to copy from. Theme and panel changes apply at the
 next login.
 
@@ -660,6 +683,6 @@ To keep several PCs in one repo instead of replacing the hardware file:
 | `java` fails with "No such file or directory" | The downloaded JDK can't find its system libraries. Check `programs.nix-ld.enable = true;` is in `modules/development/nix-ld.nix` and you have rebuilt since. |
 | A Mason tool (e.g. marksman) or other downloaded program crashes with `Couldn't find a valid ICU package` or `cannot open shared object file` | It needs a library NixOS doesn't provide by default. Add it to `programs.nix-ld.libraries` in `modules/development/nix-ld.nix` (ICU is already there), `rebuild`, then open a new terminal / restart Neovim. |
 | `readlink ~/.config/nvim` prints nothing | `~/.config/nvim` is a normal folder, not the link. `mv ~/.config/nvim ~/.config/nvim.bak`, then `rebuild`. |
-| Prompt shows boxes instead of icons                          | Set the terminal font to **JetBrainsMono Nerd Font** (step 5).                                                                                                                                                                       |
+| Prompt shows boxes instead of icons | The terminal isn't using a **Nerd Font** (plain JetBrains Mono has no icons). Konsole and VS Code are set automatically; in VS Code, a project's `.vscode/settings.json` can override the font, so remove any `terminal.integrated.fontFamily` there. Other terminals: pick **JetBrainsMono Nerd Font**. |
 | `permission denied` when running `docker`                    | Log out and back in once, so your user's Docker access takes effect.                                                                                                                                                                 |
 | Disk is getting full                                         | `sudo nix-collect-garbage -d` (removes old versions) and `docker system prune -a`.                                                                                                                                                   |

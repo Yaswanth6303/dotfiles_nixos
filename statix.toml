@@ -1,0 +1,10 @@
+# statix (Nix linter) settings. Checked in CI (.github/workflows/check.yml).
+# Two of its style rules are turned off on purpose, everything else is enforced:
+disabled = [
+  # `{...}: {` instead of `_: {` for modules that take no arguments: keeps every module's
+  # first line the same shape, and adding an argument later is a one-word change.
+  "empty_pattern",
+  # `boot.loader.a = …;` and `boot.loader.b = …;` on separate lines instead of one nested
+  # `boot.loader = { … };` block: each setting can carry its own comment.
+  "repeated_keys",
+]

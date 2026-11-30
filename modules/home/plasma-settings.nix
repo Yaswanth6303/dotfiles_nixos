@@ -1,10 +1,17 @@
-# KDE Plasma settings, applied on every rebuild (plasma-manager). Taken from this PC's setup.
+# KDE Plasma settings (theme, panel, wallpaper, …), applied on every rebuild (plasma-manager).
+# Installing Plasma itself is modules/desktop/plasma.nix; this file only configures it.
 # Only the settings listed here are managed; anything else you change in System Settings stays.
 # To make a new change permanent: change it in System Settings, then add it here (or ask
 # `nix run github:nix-community/plasma-manager#rc2nix` to print what's set).
 # Options: https://nix-community.github.io/plasma-manager/options.xhtml
 {...}: let
-  wallpaper = ../../assets/wallpapers/lighthouse.jpg;
+  # builtins.path stores just the image, so its /nix/store path depends only on the image itself.
+  # (A plain ../../assets/... path points into a copy of the whole repo, which changes with every
+  # commit and makes Plasma re-apply the wallpaper on each rebuild.)
+  wallpaper = builtins.path {
+    path = ../../assets/wallpapers/lighthouse.jpg;
+    name = "lighthouse.jpg";
+  };
 in {
   programs.plasma = {
     enable = true;
@@ -54,15 +61,7 @@ in {
       mode = "constant";
     };
 
-    # Touchpad: natural (phone-like) scrolling
-    input.touchpads = [
-      {
-        name = "DELL0AB0:00 04F3:3147 Touchpad";
-        vendorId = "04f3";
-        productId = "3147";
-        naturalScroll = true;
-      }
-    ];
+    # Touchpad natural scrolling: see touchpad.nix (works for any laptop's touchpad)
 
     # KRunner (search): Meta+Space, plus the Search key
     shortcuts."services/org.kde.krunner.desktop"._launch = ["Search" "Meta+Space"];

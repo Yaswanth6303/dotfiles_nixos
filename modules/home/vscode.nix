@@ -18,10 +18,15 @@
     "editor.fontFamily" = "JetBrains Mono";
     "editor.fontSize" = 20;
     "editor.formatOnSave" = true;
+    "files.autoSave" = "afterDelay";
 
-    # Integrated terminal: JetBrains Mono with Nerd Font icons (Starship prompt), size 16
+    # Integrated terminal: a Nerd Font, which has the Starship prompt's icons (plain "JetBrains
+    # Mono" shows empty boxes). Fonts come from modules/desktop/fonts.nix.
+    # Note: a project's .vscode/settings.json overrides these; don't set fonts there.
     "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font";
     "terminal.integrated.fontSize" = 16;
+    "terminal.integrated.fontWeight" = "normal";
+    "terminal.integrated.fontLigatures.enabled" = true;
   };
 
   extensions = [

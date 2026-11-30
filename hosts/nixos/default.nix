@@ -3,6 +3,7 @@
 {...}: {
   imports = [
     ./hardware-configuration.nix
+    ./display.nix # this laptop's screen: RGB subpixel text (delete on a non-RGB screen)
 
     # Each folder's default.nix lists its files.
     ../../modules/core
