@@ -37,7 +37,7 @@ languages, terminal and settings every time.
 | Editor      | Neovim with my NvChad config (plugins, LSPs and formatters install on first start) |
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, glow (Markdown in the terminal)                      |
-| Languages   | gcc, make, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
+| Languages   | gcc, make, just, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
 | Apps        | Firefox, Brave, Helium, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Android Studio (emulator for React Native / Flutter), Flutter + Dart, Termius (SSH), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |

@@ -4,6 +4,7 @@
     # Build tools (also needed by Neovim treesitter/Mason)
     gcc
     gnumake
+    just # command runner: project tasks in a `justfile` (like make, without the build-system quirks)
     clang-tools # clangd for C/C++ (Mason has no Linux ARM build)
 
     # Language servers and formatters (ts_ls, lua_ls, gopls, stylua, ...) come from Mason in
