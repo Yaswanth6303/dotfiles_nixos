@@ -29,7 +29,7 @@ in {
     };
     kscreenlocker.appearance.wallpaper = wallpaper;
 
-    # Bottom panel, floating, 46px: launcher, pager, task bar, tray, clocks
+    # Bottom panel, floating, 46px: launcher, task bar, tray, clocks
     panels = [
       {
         location = "bottom";
@@ -37,7 +37,6 @@ in {
         floating = true;
         widgets = [
           "org.kde.plasma.kickoff"
-          "org.kde.plasma.pager"
           {
             iconTasks.launchers = [
               "applications:systemsettings.desktop"
@@ -63,6 +62,13 @@ in {
 
     # KRunner (search): Meta+Space, plus the Search key
     shortcuts."services/org.kde.krunner.desktop"._launch = ["Search" "Meta+Space"];
+
+    # Meta+Shift+T: select a screen region, its text is copied (modules/desktop/extract-text.nix)
+    hotkeys.commands.extract-text = {
+      name = "Extract text from screen region";
+      key = "Meta+Shift+T";
+      command = "extract-text";
+    };
   };
 
   # Konsole: JetBrains Mono (Nerd Font variant, so the Starship prompt's icons show), size 16

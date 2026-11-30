@@ -1,4 +1,4 @@
-# Graphical desktop: KDE Plasma, fonts, terminal emulators and desktop apps.
+# Graphical desktop: KDE Plasma, fonts, terminal emulators, desktop apps, screen text extraction.
 {...}: {
   imports = [
     ./plasma.nix
@@ -9,5 +9,6 @@
     ./craft-apps
     ./dropbox.nix
     ./helium
+    ./extract-text.nix
   ];
 }
