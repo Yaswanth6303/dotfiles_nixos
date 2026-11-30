@@ -16,6 +16,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Home Manager: manages files in your home folder (modules/home/). Same release as NixOS.
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # plasma-manager: KDE Plasma settings (theme, panel, wallpaper, ...) as code, on Home Manager
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # Luciole file manager (modules/desktop/luciole.nix). No releases yet: pinned to a commit in
     # flake.lock and moved forward by the weekly update pull request. It keeps its own nixpkgs
     # (unstable, what upstream tests with): it needs newer libraries than 26.05 has

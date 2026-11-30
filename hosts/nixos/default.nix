@@ -14,6 +14,8 @@
     ../../modules/development
     ../../modules/virtualisation
 
+    ../../modules/home # Home Manager: Plasma settings and other files in ~
+
     ../../users
   ];
 

@@ -531,6 +531,8 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   ├── shell/                    zsh, aliases, Starship, Neovim, tmux, bat, Yazi, direnv/zoxide
 │   └── virtualisation/           Docker, lazydocker
 ├── users/default.nix             your user account
+├── modules/home/                 Home Manager: Plasma settings (plasma.nix)
+├── assets/wallpapers/            wallpaper used by plasma.nix
 ├── scripts/update-apps.sh       bumps pinned apps (Craft Apps, Helium) to their latest releases
 ├── secrets/secrets.yaml          encrypted secrets (see Secrets); .sops.yaml says who can decrypt
 ├── docs/secrets.typ (+ .pdf)     how the secrets work, with examples
@@ -584,6 +586,23 @@ versions arrive with the nixpkgs updates: merge the PR, or `update` + `rebuild` 
 ```bash
 cd ~/nix && scripts/update-apps.sh && git add -A && build && rebuild
 ```
+
+### Plasma desktop settings (theme, panel, wallpaper)
+
+Your Plasma setup is declared in `modules/home/plasma.nix` and applied on every rebuild by
+[plasma-manager](https://github.com/nix-community/plasma-manager) on top of
+[Home Manager](https://github.com/nix-community/home-manager), which runs as part of NixOS
+(`modules/home/default.nix`), so there's nothing extra to install or run. A new PC gets:
+
+- Breeze Dark global theme, colours, icons and cursor
+- Wallpaper on desktop and lock screen (`assets/wallpapers/lighthouse.jpg`)
+- The bottom floating panel with its widgets and pinned apps
+- Night Light (constant), touchpad natural scrolling, KRunner on `Meta+Space`
+
+Only what's listed in that file is managed; other changes you make in System Settings stay.
+To make a new change permanent, add it to `plasma.nix`. `nix run github:nix-community/plasma-manager#rc2nix`
+prints every Plasma setting currently set, to copy from. Theme and panel changes apply at the
+next login.
 
 ### Helium browser
 

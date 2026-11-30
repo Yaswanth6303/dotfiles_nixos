@@ -1,0 +1,69 @@
+# KDE Plasma settings, applied on every rebuild (plasma-manager). Taken from this PC's setup.
+# Only the settings listed here are managed; anything else you change in System Settings stays.
+# To make a new change permanent: change it in System Settings, then add it here (or ask
+# `nix run github:nix-community/plasma-manager#rc2nix` to print what's set).
+# Options: https://nix-community.github.io/plasma-manager/options.xhtml
+{...}: let
+  wallpaper = ../../assets/wallpapers/lighthouse.jpg;
+in {
+  programs.plasma = {
+    enable = true;
+
+    # Look and feel: Breeze Dark everywhere (the global theme also sets the Breeze Dark splash)
+    workspace = {
+      lookAndFeel = "org.kde.breezedark.desktop";
+      colorScheme = "BreezeDark";
+      iconTheme = "breeze-dark";
+      cursor = {
+        theme = "breeze_cursors";
+        size = 24;
+      };
+      inherit wallpaper;
+    };
+    kscreenlocker.appearance.wallpaper = wallpaper;
+
+    # Bottom panel, floating, 46px: launcher, pager, task bar, tray, clocks
+    panels = [
+      {
+        location = "bottom";
+        height = 46;
+        floating = true;
+        widgets = [
+          "org.kde.plasma.kickoff"
+          "org.kde.plasma.pager"
+          {
+            iconTasks.launchers = [
+              "applications:systemsettings.desktop"
+              "preferred://filemanager"
+              "applications:brave-browser.desktop"
+            ];
+          }
+          "org.kde.plasma.marginsseparator"
+          "org.kde.plasma.systemtray"
+          "org.kde.plasma.digitalclock"
+          "org.kde.plasma.showdesktop"
+          "org.kde.plasma.analogclock"
+        ];
+      }
+    ];
+
+    # Night Light: warm screen all the time
+    kwin.nightLight = {
+      enable = true;
+      mode = "constant";
+    };
+
+    # Touchpad: natural (phone-like) scrolling
+    input.touchpads = [
+      {
+        name = "DELL0AB0:00 04F3:3147 Touchpad";
+        vendorId = "04f3";
+        productId = "3147";
+        naturalScroll = true;
+      }
+    ];
+
+    # KRunner (search): Meta+Space, plus the Search key
+    shortcuts."services/org.kde.krunner.desktop"._launch = ["Search" "Meta+Space"];
+  };
+}
