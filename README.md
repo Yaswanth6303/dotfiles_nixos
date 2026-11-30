@@ -249,8 +249,9 @@ reboot
 ```
 
 When you log in after the reboot, your desktop is set up automatically: Breeze Dark
-theme, wallpaper, the bottom panel, Konsole and VS Code fonts, VS Code extensions,
-touchpad natural scrolling ([Plasma desktop settings](#plasma-desktop-settings-theme-panel-wallpaper)).
+theme, wallpaper, the bottom panel, Konsole and VS Code fonts, VS Code extensions
+([Plasma desktop settings](#plasma-desktop-settings-theme-panel-wallpaper)).
+Touchpad settings aren't part of the config: see Step 5.1.
 If the panel still looks like the default one, log out and back in once.
 
 ### Step 5: Finish up
@@ -262,6 +263,9 @@ After logging back in, open Konsole and do these once:
      (if it doesn't: `systemctl --user start dropbox`). `~/Dropbox` then syncs.
    - **IntelliJ IDEA**, **Termius**, **Bitwarden**, **Obsidian**, chat apps: sign in when
      you first open them.
+   - **Touchpad (natural scrolling):** _System Settings → Input & Output → Mouse & Touchpad →
+     Touchpad_, tick **Invert scroll direction (Natural scrolling)**, then **Apply**.
+     Tap-to-click and pointer speed are on the same page.
 
    (All terminals already use JetBrains Mono with Nerd Font icons; nothing to set.)
 2. **Rust.** Install the compiler (rustup is installed, the toolchain is not;
@@ -620,7 +624,7 @@ Your Plasma setup is declared in `modules/home/plasma-settings.nix` and applied 
 - Breeze Dark global theme, colours, icons and cursor
 - Wallpaper on desktop and lock screen (`assets/wallpapers/lighthouse.jpg`)
 - The bottom floating panel with its widgets and pinned apps
-- Night Light off by default (constant mode when turned on), natural scrolling on any laptop's touchpad (`modules/home/touchpad.nix`), KRunner on `Meta+Space`
+- Night Light off by default (constant mode when turned on), KRunner on `Meta+Space`
 - Konsole: JetBrainsMono Nerd Font, size 16
 - VS Code (`modules/home/vscode.nix`): theme, icons, editor and terminal fonts, format on save,
   and its extensions (installed from the Marketplace if missing). Settings are merged into

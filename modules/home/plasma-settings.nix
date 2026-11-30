@@ -61,8 +61,6 @@ in {
       mode = "constant";
     };
 
-    # Touchpad natural scrolling: see touchpad.nix (works for any laptop's touchpad)
-
     # KRunner (search): Meta+Space, plus the Search key
     shortcuts."services/org.kde.krunner.desktop"._launch = ["Search" "Meta+Space"];
   };
