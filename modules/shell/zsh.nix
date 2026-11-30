@@ -2,9 +2,15 @@
 {
   lib,
   pkgs,
+  username,
   ...
 }: {
   environment.systemPackages = [pkgs.carapace];
+
+  # Everything lives in /etc/zshrc (generated from this file). Without any ~/.zshrc, zsh shows its
+  # "zsh-newuser-install" wizard in every new terminal, so make sure an empty one exists.
+  # `f` creates the file only if it's missing: your own ~/.zshrc is never overwritten.
+  systemd.tmpfiles.rules = ["f /home/${username}/.zshrc 0644 ${username} users - # settings: ~/nix/modules/shell/zsh.nix"];
 
   programs.zsh = {
     enable = true;
