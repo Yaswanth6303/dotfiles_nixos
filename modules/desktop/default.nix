@@ -2,7 +2,7 @@
 {...}: {
   imports = [
     ./plasma.nix
-    ./fonts.nix
+    ./fonts
     ./wezterm.nix
     ./ghostty.nix
     ./apps.nix

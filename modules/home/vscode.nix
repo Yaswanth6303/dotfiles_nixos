@@ -24,7 +24,7 @@
     "files.autoSave" = "afterDelay";
 
     # Integrated terminal: a Nerd Font, which has the Starship prompt's icons (plain "JetBrains
-    # Mono" shows empty boxes). Fonts come from modules/desktop/fonts.nix.
+    # Mono" shows empty boxes). Fonts come from modules/desktop/fonts/.
     # Note: a project's .vscode/settings.json overrides these; don't set fonts there.
     "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font";
     "terminal.integrated.fontSize" = 16;

@@ -33,7 +33,7 @@ languages, terminal and settings every time.
 
 | Area        | Included                                                                              |
 | ----------- | ------------------------------------------------------------------------------------- |
-| Desktop     | KDE Plasma 6, PipeWire audio, Bluetooth, printing, JetBrains Mono + Nerd Font                    |
+| Desktop     | KDE Plasma 6, PipeWire audio, Bluetooth, printing, fonts (JetBrains Mono + Nerd Fonts, Fira Code, Cascadia, Geist, Google Sans, Roboto, Merriweather, Libertinus, STIX, handwriting fonts, …; list in `modules/desktop/fonts/`) |
 | Editor      | Neovim with my NvChad config (plugins, LSPs and formatters install on first start) |
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
 | CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, glow (Markdown in the terminal), yt-dlp, ddcutil (external monitor brightness)                      |
@@ -559,7 +559,8 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   └── hardware-configuration.nix  this PC's disks (replaced on every new PC)
 ├── modules/
 │   ├── core/                     boot, Nix, locale, network, CLI basics, zram, secrets, upgrades
-│   ├── desktop/                  Plasma, fonts, WezTerm, Ghostty, desktop apps
+│   ├── desktop/                  Plasma, WezTerm, Ghostty, desktop apps
+│   │   ├── fonts/                fonts: nixpkgs (default.nix), Google Fonts files (google.nix), dafont (dafont.nix)
 │   │   └── craft-apps/           Pdf/Word/Grid/DeckCraft (default.nix = recipe, apps.json = versions)
 │   ├── development/              languages, editors/IDEs, Java (SDKMAN), Node (nvm), Kubernetes, Ansible, Android, nix-ld
 │   │   └── obscura/              Obscura headless browser (default.nix = recipe, app.json = version)
