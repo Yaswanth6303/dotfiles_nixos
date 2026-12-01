@@ -26,5 +26,8 @@
     eza
     tealdeer
     glow # render Markdown in the terminal (also used by Neovim's glow.nvim)
+
+    # Downloads
+    yt-dlp # download video/audio from YouTube and many other sites
   ];
 }

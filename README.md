@@ -36,9 +36,9 @@ languages, terminal and settings every time.
 | Desktop     | KDE Plasma 6, PipeWire audio, Bluetooth, printing, JetBrains Mono + Nerd Font                    |
 | Editor      | Neovim with my NvChad config (plugins, LSPs and formatters install on first start) |
 | Terminal    | WezTerm and Ghostty (with configs), zsh (autosuggestions, syntax highlighting, fzf-tab, carapace), Starship prompt, Atuin, pay-respects, Yazi, tmux (with config and plugins), zoxide, direnv                 |
-| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, glow (Markdown in the terminal)                      |
+| CLI tools   | git, gh, lazygit, ripgrep, fd, fzf, bat (Tokyo Night theme), eza, btop, tldr, glow (Markdown in the terminal), yt-dlp, ddcutil (external monitor brightness)                      |
 | Languages   | gcc, make, just, Node.js (nvm), pnpm, Bun, Python 3, uv, Lua, Rust (rustup), Go, Java (SDKMAN), LaTeX, Typst, language servers |
-| Apps        | Firefox, Brave, Helium, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), KWeather, screen text extraction (`Meta+Shift+T`), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
+| Apps        | Firefox, Brave, Helium, Tor Browser, Thunderbird, Bitwarden, Obsidian, Ghostwriter (Markdown), Dropbox, VLC, OBS Studio, LocalSend, KDE Connect, Junction, ISO Image Writer (USB installers), KWeather, KClock, Joplin, KGpg (GnuPG keys), KRename (batch rename), Converseen (batch image convert), JDownloader 2, screen text extraction (`Meta+Shift+T`), Kate, Craft Apps: PdfCraft (PDF), WordCraft (Word), GridCraft (Excel), DeckCraft (PowerPoint) |
 | Chat        | Discord, Telegram, WhatsApp (ZapZap), Dino (XMPP), Jami (video calls) |
 | Dev apps    | VS Code, Zed, Sublime Text, Eclipse (+ Spring Tools), IntelliJ IDEA, Android Studio (emulator for React Native / Flutter), Flutter + Dart, Termius (SSH), Obscura (headless browser for scraping / AI agents), Bruno, Beekeeper Studio, Claude Code and herdr (curl installers), opencode |
 | Containers  | Docker + lazydocker (terminal UI); Kubernetes: kind (local clusters in Docker), kubectl, Helm, kubectx/kubens, k9s, Headlamp (GUI); Ansible + ansible-lint |
@@ -251,7 +251,7 @@ reboot
 When you log in after the reboot, your desktop is set up automatically: Breeze Dark
 theme, wallpaper, the bottom panel, Konsole and VS Code fonts, VS Code extensions
 ([Plasma desktop settings](#plasma-desktop-settings-theme-panel-wallpaper)).
-Touchpad settings and the battery percentage aren't part of the config: see Step 5.1.
+Touchpad settings, the battery percentage and Dolphin previews aren't part of the config: see Step 5.1.
 If the panel still looks like the default one, log out and back in once.
 
 ### Step 5: Finish up
@@ -261,13 +261,19 @@ After logging back in, open Konsole and do these once:
 1. **Sign in to apps.** These need your accounts, so they can't be automatic:
    - **Dropbox** starts by itself and opens a browser window to link your account
      (if it doesn't: `systemctl --user start dropbox`). `~/Dropbox` then syncs.
-   - **IntelliJ IDEA**, **Termius**, **Bitwarden**, **Obsidian**, chat apps: sign in when
+   - **IntelliJ IDEA**, **Termius**, **Bitwarden**, **Obsidian**, **Joplin**, chat apps: sign in when
      you first open them.
    - **Touchpad (natural scrolling):** _System Settings → Input & Output → Mouse & Touchpad →
      Touchpad_, tick **Invert scroll direction (Natural scrolling)**, then **Apply**.
      Tap-to-click and pointer speed are on the same page.
    - **Battery percentage:** right-click the battery icon in the panel (bottom right) →
      _Configure Power and Battery…_, tick **Show percentage**, then **Apply**.
+   - **Dolphin previews (thumbnails):** in Dolphin, _☰ menu → Configure Dolphin… → Interface →
+     Previews_, tick every file type you want previews for (PDF, videos, audio, ebooks, RAW
+     photos, text files, …), then **OK**. The plugins are already installed. For previews of
+     what's inside folders, tick **Folders** in that list first; then *Show previews for
+     folders* below it can be ticked.
+   - **JDownloader 2:** the first start downloads it (~5 MB), then it updates itself.
 
    (All terminals already use JetBrains Mono with Nerd Font icons; nothing to set.)
 2. **Rust.** Install the compiler (rustup is installed, the toolchain is not;

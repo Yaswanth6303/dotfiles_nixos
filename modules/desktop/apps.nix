@@ -7,6 +7,7 @@
     brave
     tor-browser # private browsing over the Tor network (official Tor Project build)
     bitwarden-desktop
+    kdePackages.kgpg # GnuPG keys: create, import, encrypt/decrypt files (Dolphin right-click too)
 
     # Email
     thunderbird
@@ -19,6 +20,7 @@
 
     # Notes, media, sharing
     obsidian
+    joplin-desktop # notes and to-dos with sync (Dropbox, Joplin Cloud, …)
     kdePackages.ghostwriter # Markdown editor with live side-by-side preview
     obs-studio
     vlc
@@ -26,6 +28,11 @@
     junction # pick which app opens a link or file
     kdePackages.isoimagewriter # write ISO/IMG files to USB sticks (like balenaEtcher)
     kdePackages.kweather # KDE weather forecast app
+    kdePackages.kclock # clock: alarms, timers, stopwatch, world clocks
+
+    # Files and images
+    krename # batch-rename files (also from Dolphin: right-click, Actions)
+    converseen # batch-convert and resize images
   ];
 
   # KDE Connect: phone <-> PC (files, clipboard, notifications). Opens ports 1714-1764 itself.
