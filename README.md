@@ -249,7 +249,8 @@ reboot
 ```
 
 When you log in after the reboot, your desktop is set up automatically: Breeze Dark
-theme, wallpaper, the bottom panel, Konsole and VS Code fonts, VS Code extensions
+theme, wallpaper, the bottom panel, Konsole and VS Code fonts, VS Code extensions (~110,
+downloaded in the background after the first login: give it a few minutes, then reload VS Code)
 ([Plasma desktop settings](#plasma-desktop-settings-theme-panel-wallpaper)).
 Touchpad settings, the battery percentage and Dolphin previews aren't part of the config: see Step 5.1.
 If the panel still looks like the default one, log out and back in once.
@@ -567,7 +568,7 @@ folder's `default.nix`), `git add -A`, `build`, `rebuild`.
 │   ├── shell/                    zsh, aliases, Starship, Neovim, tmux, bat, Yazi, direnv/zoxide
 │   └── virtualisation/           Docker, lazydocker
 ├── users/default.nix             your user account
-├── modules/home/                 Home Manager: Plasma settings (plasma-settings.nix), VS Code (vscode.nix)
+├── modules/home/                 Home Manager: Plasma settings (plasma-settings.nix), VS Code (vscode.nix, vscode-extensions.nix)
 ├── assets/wallpapers/            wallpaper used by modules/home/plasma-settings.nix
 ├── scripts/update-apps.sh       bumps pinned apps (Craft Apps, Helium, Obscura) to their latest releases
 ├── secrets/secrets.yaml          encrypted secrets (see Secrets); .sops.yaml says who can decrypt
@@ -644,9 +645,11 @@ Your Plasma setup is declared in `modules/home/plasma-settings.nix` and applied 
   `modules/desktop/laptop-keyboard.nix`
 - Konsole: JetBrainsMono Nerd Font, size 16
 - VS Code (`modules/home/vscode.nix`): theme, icons, editor and terminal fonts, format on save,
-  and its extensions (installed from the Marketplace if missing). Settings are merged into
-  `settings.json`, so VS Code can still save your own changes; to keep a new setting or
-  extension on new PCs, add it to that file
+  and its extensions (list in `modules/home/vscode-extensions.nix`, installed from the
+  Marketplace if missing, at login and after a rebuild that changes the list; progress:
+  `journalctl --user -u vscode-extensions`). Settings are merged into `settings.json`, so VS
+  Code can still save your own changes; to keep a new setting on new PCs add it to
+  `vscode.nix`, a new extension to `vscode-extensions.nix`
 
 Only what's listed in that file is managed; other changes you make in System Settings stay.
 To make a new change permanent, add it to `plasma-settings.nix`. `nix run github:nix-community/plasma-manager#rc2nix`

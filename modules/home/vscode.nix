@@ -1,9 +1,12 @@
 # VS Code: settings and extensions, so a new PC gets the same editor.
 # - Settings are merged into ~/.config/Code/User/settings.json at each rebuild (Home Manager
 #   doesn't own the file), so VS Code can still save anything you change in its Settings UI.
-# - Extensions listed below are installed from the Marketplace if missing; VS Code keeps them
-#   updated itself. Extensions you install by hand stay; add them here to keep them on new PCs.
-# To list what you have now: `code --list-extensions`.
+# - Extensions (vscode-extensions.nix) are installed from the Marketplace if missing, by the
+#   vscode-extensions user service: at login and after a rebuild that changes the list, in the background (a new
+#   PC's first run downloads all of them, which can take several minutes; VS Code may need a
+#   reload after). VS Code keeps them updated itself. Extensions you install by hand stay.
+# To list what you have now: `code --list-extensions`. Progress/errors:
+#   journalctl --user -u vscode-extensions
 {
   lib,
   pkgs,
@@ -29,11 +32,7 @@
     "terminal.integrated.fontLigatures.enabled" = true;
   };
 
-  extensions = [
-    "codestackr.codestackr-theme" # codeSTACKr Theme (colour theme)
-    "pkief.material-icon-theme" # Material Icon Theme (file icons)
-    "golang.go" # Go
-  ];
+  extensions = import ./vscode-extensions.nix;
 
   settingsJson = pkgs.writeText "vscode-settings.json" (builtins.toJSON settings);
   code = "${pkgs.vscode}/bin/code";
@@ -48,15 +47,32 @@ in {
     else
       echo "vscode: $file isn't plain JSON (comments?), settings not merged" >&2
     fi
-
-    # Extensions: install any that are missing (needs internet; retried on the next rebuild)
-    installed=$(${code} --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')
-    for ext in ${lib.concatStringsSep " " extensions}; do
-      if ! printf '%s\n' "$installed" | grep -qx "$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"; then
-        ${code} --install-extension "$ext" >/dev/null 2>&1 \
-          && echo "vscode: installed $ext" \
-          || echo "vscode: couldn't install $ext (offline?), will retry next rebuild" >&2
-      fi
-    done
   '';
+
+  # Extensions: a user service rather than part of the rebuild, because installing ~100 of them
+  # takes longer than the rebuild's 5-minute limit. Runs at login, and again after a rebuild
+  # that changes the list. Needs internet; anything that fails is retried next time.
+  systemd.user.services.vscode-extensions = {
+    Unit.Description = "Install missing VS Code extensions";
+    Service = {
+      Type = "oneshot";
+      TimeoutStartSec = "1h";
+      RemainAfterExit = true; # stays "active", so a rebuild that changes the list re-runs it
+      ExecStart = toString (pkgs.writeShellScript "vscode-extensions" ''
+        installed=$(${code} --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')
+        args=()
+        for ext in ${lib.concatStringsSep " " extensions}; do
+          lower=$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')
+          printf '%s\n' "$installed" | grep -qx "$lower" || args+=(--install-extension "$ext")
+        done
+        if [ ''${#args[@]} -eq 0 ]; then
+          echo "All VS Code extensions are installed."
+          exit 0
+        fi
+        echo "Installing $(( ''${#args[@]} / 2 )) VS Code extensions..."
+        ${code} "''${args[@]}" || echo "Some extensions failed to install; retried at next login." >&2
+      '');
+    };
+    Install.WantedBy = ["default.target"];
+  };
 }
