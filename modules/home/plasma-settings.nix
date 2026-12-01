@@ -69,6 +69,13 @@ in {
       key = "Meta+Shift+T";
       command = "extract-text";
     };
+
+    # Meta+Shift+K: laptop keyboard off/on (modules/desktop/laptop-keyboard.nix)
+    hotkeys.commands.laptop-keyboard = {
+      name = "Laptop keyboard on/off";
+      key = "Meta+Shift+K";
+      command = "laptop-keyboard";
+    };
   };
 
   # Konsole: JetBrains Mono (Nerd Font variant, so the Starship prompt's icons show), size 16

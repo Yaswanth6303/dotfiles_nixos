@@ -636,6 +636,12 @@ Your Plasma setup is declared in `modules/home/plasma-settings.nix` and applied 
 - Night Light off by default (constant mode when turned on), KRunner on `Meta+Space`
 - `Meta+Shift+T`: select part of the screen and its text is copied to the clipboard (OCR,
   `modules/desktop/extract-text.nix`; English, more languages are listed there)
+- `Meta+Shift+K`: turn the laptop keyboard off/on while using an external keyboard
+  (`laptop-keyboard` in a terminal does the same). Logging out always turns it back on.
+  While it's off the lock screen ignores it too, so turn it back on before walking away if
+  the external keyboard might run out of battery. If it says "not found" on another laptop,
+  `laptop-keyboard --list` shows the keyboard names: set the right one in
+  `modules/desktop/laptop-keyboard.nix`
 - Konsole: JetBrainsMono Nerd Font, size 16
 - VS Code (`modules/home/vscode.nix`): theme, icons, editor and terminal fonts, format on save,
   and its extensions (installed from the Marketplace if missing). Settings are merged into

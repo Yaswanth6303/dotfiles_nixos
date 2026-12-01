@@ -1,4 +1,4 @@
-# Graphical desktop: KDE Plasma, fonts, terminal emulators, desktop apps, JDownloader, screen text extraction.
+# Graphical desktop: KDE Plasma, fonts, terminal emulators, desktop apps, JDownloader, screen text extraction, laptop keyboard toggle.
 {...}: {
   imports = [
     ./plasma.nix
@@ -11,5 +11,6 @@
     ./helium
     ./extract-text.nix
     ./jdownloader.nix
+    ./laptop-keyboard.nix
   ];
 }
