@@ -5,6 +5,7 @@
 #   meta.pyrefly           second Python type checker next to Pylance (double errors)
 #   llvm-vs-code-extensions.vscode-clangd  conflicts with ms-vscode.cpptools IntelliSense
 #   nvarner.typst-lsp      deprecated; myriad-dreamin.tinymist is its successor
+#   reditorsupport.r, reditorsupport.r-syntax  R isn't installed (no R here)
 # Add a line to install one more on every PC; removing a line doesn't uninstall it.
 [
   # Themes and icons
@@ -67,7 +68,7 @@
   "ms-vscode.test-adapter-converter"
   "connorshea.vscode-test-explorer-status-bar"
 
-  # Python, Jupyter, R
+  # Python, Jupyter
   "ms-python.python"
   "ms-python.vscode-pylance"
   "ms-python.debugpy"
@@ -78,8 +79,6 @@
   "ms-toolsai.vscode-jupyter-cell-tags"
   "ms-toolsai.vscode-jupyter-powertoys"
   "ms-toolsai.vscode-jupyter-slideshow"
-  "reditorsupport.r"
-  "reditorsupport.r-syntax"
 
   # Java, Kotlin, Gradle, Maven, Spring
   "vscjava.vscode-java-pack"
