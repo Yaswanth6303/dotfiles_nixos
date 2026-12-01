@@ -6,6 +6,7 @@
 #   llvm-vs-code-extensions.vscode-clangd  conflicts with ms-vscode.cpptools IntelliSense
 #   nvarner.typst-lsp      deprecated; myriad-dreamin.tinymist is its successor
 #   reditorsupport.r, reditorsupport.r-syntax  R isn't installed (no R here)
+#   wallabyjs.quokka-vscode, yandeu.five-server  not wanted (Live Server stays)
 # Add a line to install one more on every PC; removing a line doesn't uninstall it.
 [
   # Themes and icons
@@ -50,7 +51,6 @@
   "astro-build.astro-vscode"
   "unifiedjs.vscode-mdx"
   "ritwickdey.liveserver"
-  "yandeu.five-server"
   "angular.ng-template"
   "johnpapa.angular2"
   "cyrilletuzi.angular-schematics"
@@ -63,7 +63,6 @@
   # Testing
   "vitest.explorer"
   "ms-playwright.playwright"
-  "wallabyjs.quokka-vscode"
   "hbenl.vscode-test-explorer"
   "ms-vscode.test-adapter-converter"
   "connorshea.vscode-test-explorer-status-bar"
