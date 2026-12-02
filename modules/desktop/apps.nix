@@ -33,7 +33,13 @@
     # Files and images
     krename # batch-rename files (also from Dolphin: right-click, Actions)
     converseen # batch-convert and resize images
+    kdePackages.filelight # see what's using disk space (rings chart)
+    kdePackages.kompare # compare two files/folders side by side (diffs)
+    kdePackages.kget # download manager (Dolphin/browser links, pause/resume)
   ];
+
+  # KDE Partition Manager, plus the helper that lets it change disks after asking for your password
+  programs.partition-manager.enable = true;
 
   # KDE Connect: phone <-> PC (files, clipboard, notifications). Opens ports 1714-1764 itself.
   programs.kdeconnect.enable = true;
